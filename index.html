@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>TITAN AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26344d;--muted:#9aa9c2;--accent:#7c5cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182344 0,#090d18 55%);color:#f4f7ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:18px}
+header{display:flex;align-items:center;gap:12px;padding:10px 2px 20px;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8b5cf6,#2563eb);display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:0 8px 28px #5b43d855}
+h1{font-size:20px;margin:0;letter-spacing:1.5px}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.status{margin-left:auto;border:1px solid #285c49;color:#73e0b0;border-radius:99px;padding:5px 9px;font-size:11px}
+main{flex:1;padding:24px 0;display:flex;flex-direction:column;gap:16px}
+.welcome{padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17233b,#101827)}
+.welcome h2{margin:0 0 8px;font-size:22px}.welcome p{color:#b8c5da;line-height:1.5;margin:0}
+.note{font-size:12px;color:#c7baff;background:#211b3a;border:1px solid #4b3c7d;border-radius:12px;padding:12px;line-height:1.45}
+.messages{display:flex;flex-direction:column;gap:12px}.msg{max-width:88%;padding:12px 15px;border-radius:17px;line-height:1.45;white-space:pre-wrap}.user{align-self:flex-end;background:#5b49c9}.system{align-self:flex-start;background:#172338;border:1px solid var(--line);color:#e7edfa}
+.composer{position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#090d18 18%)}
+form{display:flex;gap:9px;background:#111a2b;border:1px solid #33415c;padding:8px;border-radius:17px}
+textarea{flex:1;resize:none;min-height:42px;max-height:120px;background:transparent;border:0;outline:0;color:white;font:inherit;padding:9px}
+button{border:0;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#4567e8);color:white;font-weight:700;padding:0 17px}
+footer{text-align:center;color:#74839d;font-size:11px;padding:6px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:9px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">T</div><div><h1>TITAN AI</h1><p>Sua inteligência, do seu jeito.</p></div><div class="status">PWA</div></header>
+<main>
+<section class="welcome"><h2>Olá! Eu sou a TITAN.</h2><p>Minha interface já está pronta para ser instalada na tela inicial. O próximo passo é conectar o modelo Gemma que você está baixando.</p></section>
+<div class="note"><strong>Estado atual:</strong> a interface funciona, mas o cérebro de IA ainda não está conectado. As respostas abaixo são apenas um aviso, não respostas inteligentes.</div>
+<section class="messages" id="messages" aria-live="polite"></section>
+</main>
+<div class="composer"><form id="form"><textarea id="input" placeholder="Escreva uma mensagem..." rows="1"></textarea><button type="submit">Enviar</button></form><div class="small">TITAN AI • versão PWA 0.2</div></div>
+<footer>Seu projeto TITAN AI</footer>
+</div>
+<script>
+const form=document.getElementById('form'),input=document.getElementById('input'),messages=document.getElementById('messages');
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;
+const u=document.createElement('div');u.className='msg user';u.textContent=value;messages.appendChild(u);input.value='';
+const a=document.createElement('div');a.className='msg system';a.textContent='Ainda estou sem o modelo de IA conectado. Assim que integrarmos o Gemma, poderei responder de verdade.';messages.appendChild(a);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>

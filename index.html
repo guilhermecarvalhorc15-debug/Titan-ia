@@ -165,6 +165,48 @@ form.addEventListener("submit", async (e) => {
   botao.disabled = true;
 
   adicionar("user", mensagem);
+  
+if (mensagem.toLowerCase().startsWith("/imagem ")) {
+  const prompt = mensagem.slice(8).trim();
+  const aguarde = adicionar("bot", "🎨 Criando sua imagem...");
+
+  try {
+    const resposta = await fetch("/api/imagem", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt })
+    });
+
+    if (!resposta.ok) {
+      const erro = await resposta.json();
+      throw new Error(erro.erro || "Falha na geração");
+    }
+
+    const blob = await resposta.blob();
+    const url = URL.createObjectURL(blob);
+
+    aguarde.textContent = "";
+
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = prompt;
+    img.style.width = "100%";
+    img.style.maxWidth = "400px";
+    img.style.borderRadius = "12px";
+
+    aguarde.appendChild(img);
+
+  } catch (erro) {
+    aguarde.textContent = "Não consegui criar: " + erro.message;
+  }
+
+  botao.disabled = false;
+  input.focus();
+  return;
+}
+
   historico.push({ role: "user", content: mensagem });
 
   const aguarde = adicionar("bot", "TITAN está pensando...");

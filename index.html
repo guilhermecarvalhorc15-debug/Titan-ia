@@ -1,46 +1,140 @@
-<!doctype html>
+HTML
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#100820">
 <title>TITAN AI</title>
+
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-    background: radial-gradient(circle at 50% -10%, #1b2250 0%, #0b1020 55%);
-    color: #e8ecff; font-family: system-ui, -apple-system, sans-serif;
-  }
-  header { padding: 20px 16px 12px; border-bottom: 1px solid #243055; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 4px 0 0; color: #9aa6d6; font-size: 14px; }
-  #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-  .msg { max-width: 85%; padding: 12px 16px; border-radius: 18px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
-  .bot { background: #172036; border: 1px solid #243055; align-self: flex-start; }
-  .user { background: #5b4bd5; align-self: flex-end; }
-  #form { display: flex; gap: 8px; padding: 12px 16px 8px; }
-  #msg { flex: 1; padding: 14px 16px; font-size: 16px; color: #e8ecff; background: #121a30; border: 1px solid #2b3a6b; border-radius: 16px; outline: none; }
-  button { padding: 0 20px; font-size: 16px; font-weight: 600; color: #fff; border: 0; border-radius: 16px; background: linear-gradient(135deg, #7a5cf5, #4a62e8); }
-  button:disabled { opacity: .5; }
-  footer { text-align: center; color: #6b77a8; font-size: 12px; padding: 4px 0 14px; }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #100820;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: linear-gradient(135deg,#32105c,#170b2b);
+  border-bottom: 1px solid #7135ad;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: 4px;
+  color: #d6a5ff;
+  text-shadow: 0 0 15px #9b42ff;
+}
+
+header p {
+  margin: 5px 0 0;
+  color: #bda1d8;
+  font-size: 13px;
+}
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 13px 17px;
+  border-radius: 18px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #251538;
+  border: 1px solid #59347b;
+  align-self: flex-start;
+}
+
+.user {
+  background: linear-gradient(135deg,#8e35dc,#5b28a8);
+  align-self: flex-end;
+}
+
+#form {
+  display: flex;
+  gap: 9px;
+  padding: 14px;
+  background: #190d29;
+  border-top: 1px solid #45245f;
+}
+
+#msg {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 15px;
+  border: 1px solid #7541a0;
+  background: #241532;
+  color: white;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  padding: 0 19px;
+  border: 0;
+  border-radius: 15px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg,#ad52f5,#7028bd);
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+footer {
+  text-align: center;
+  color: #8f6baa;
+  font-size: 11px;
+  padding: 7px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <h1>TITAN AI</h1>
+  <h1>✦ TITAN AI ✦</h1>
   <p>Sua inteligência, do seu jeito.</p>
 </header>
 
 <div id="chat">
-  <div class="msg bot">Olá! Eu sou a TITAN. Como posso te ajudar hoje?</div>
+  <div class="msg bot">
+    Olá! Eu sou a TITAN. 💜
+    Como posso te ajudar hoje?
+  </div>
 </div>
 
 <form id="form">
-  <input id="msg" placeholder="Escreva uma mensagem..." autocomplete="off" required>
-  <button id="enviar" type="submit">Enviar</button>
+  <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off" required>
+  <button id="enviar" type="submit">➤</button>
 </form>
-<footer>TITAN AI</footer>
+
+<footer>TITAN AI • INTELIGÊNCIA ARTIFICIAL</footer>
 
 <script>
 const chat = document.getElementById("chat");
@@ -60,32 +154,46 @@ function adicionar(classe, texto) {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+
   const mensagem = input.value.trim();
   if (!mensagem) return;
+
   input.value = "";
   botao.disabled = true;
 
   adicionar("user", mensagem);
   historico.push({ role: "user", content: mensagem });
-  const aguarde = adicionar("bot", "...");
+
+  const aguarde = adicionar("bot", "TITAN está pensando...");
 
   try {
     const r = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mensagens: historico }),
+      body: JSON.stringify({ mensagens: historico })
     });
-    if (!r.ok) throw new Error("http " + r.status);
-    const { texto } = await r.json();
-    aguarde.textContent = texto;
-    historico.push({ role: "assistant", content: texto });
+
+    const data = await r.json();
+
+    if (!r.ok) {
+      throw new Error(data.texto || "Erro na conexão.");
+    }
+
+    aguarde.textContent = data.texto;
+    historico.push({
+      role: "assistant",
+      content: data.texto
+    });
+
   } catch (err) {
-    aguarde.textContent = "Não consegui responder agora. Confira se o site está na Vercel e se a chave da API foi configurada.";
+    aguarde.textContent = "Não consegui responder: " + err.message;
     historico.pop();
   }
+
   botao.disabled = false;
   input.focus();
 });
 </script>
+
 </body>
 </html>

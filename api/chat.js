@@ -26,7 +26,8 @@ export default async function handler(req, res) {
     });
 
     const data = await r.json();
-    res.status(200).json({ texto: data.content?.[0]?.text ?? "Erro ao responder." });
+    res.status(200).json({ texto: data.content?.[0]?.text ?? "Erro: " + (data.error?.message ?? "desconhecido") });
+    
   } catch (err) {
     res.status(500).json({ texto: "Erro no servidor." });
   }

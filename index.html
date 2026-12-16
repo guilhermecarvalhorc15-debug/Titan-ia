@@ -178,6 +178,47 @@ form.addEventListener("submit", async (e) => {
   adicionar("user", mensagem);
 
   // Reconhecimento de pedidos de imagem
+  const querMusica =
+  /(música|musica|canção|cancao|som)/i.test(mensagem) &&
+  /(cria|crie|gerar|gera|gere|faz|faça|faca|quero)/i.test(mensagem);
+
+if (querMusica) {
+  const aguarde = adicionar("bot", "🎵 TITAN está criando sua música...");
+
+  try {
+    const resposta = await fetch("/api/generate-music", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ prompt: mensagem })
+    });
+
+    if (!resposta.ok) {
+      const erro = await resposta.json();
+      throw new Error(erro.error || "Falha ao gerar música.");
+    }
+
+    const audioBlob = await resposta.blob();
+    const audioUrl = URL.createObjectURL(audioBlob);
+
+    aguarde.textContent = "🎶 Sua música está pronta!";
+
+    const player = document.createElement("audio");
+    player.controls = true;
+    player.src = audioUrl;
+    player.style.width = "100%";
+
+    aguarde.appendChild(player);
+
+  } catch (erro) {
+    aguarde.textContent = "Não consegui gerar a música: " + erro.message;
+  }
+
+  botao.disabled = false;
+  input.focus();
+  return;
+}
   const querImagem =
     /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem) &&
     /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);

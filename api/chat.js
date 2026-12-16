@@ -62,6 +62,9 @@ export default async function handler(req, res) {
       );
 
       const dados = await resposta.json();
+      if (!resposta.ok) {
+  console.error("GEMINI HTTP:", resposta.status, dados);
+      }
 
       const texto = dados.candidates?.[0]?.content?.parts
         ?.map(p => p.text || "")
@@ -71,8 +74,10 @@ export default async function handler(req, res) {
       if (resposta.ok && texto) {
         return res.status(200).json({ texto });
       }
-    } catch (erro) {
-      // Se o Gemini falhar, tenta o Groq.
+      } catch (erro) {
+  console.error("ERRO GEMINI:", erro);
+    }
+      }
     }
   }
 

@@ -1,15 +1,13 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#7b2cff">
-<link rel="apple-touch-icon" href="/icon.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100820">
-<title>TITAN AI</title>
+  <meta name="theme-color" content="#100820">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITAN AI</title>
 
 <style>
 * {
@@ -76,6 +74,14 @@ header p {
   align-self: flex-end;
 }
 
+.msg img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  margin-top: 5px;
+}
+
 #form {
   display: flex;
   gap: 9px;
@@ -133,7 +139,12 @@ footer {
 </div>
 
 <form id="form">
-  <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off" required>
+  <input
+    id="msg"
+    placeholder="Converse com a TITAN..."
+    autocomplete="off"
+    required
+  >
   <button id="enviar" type="submit">➤</button>
 </form>
 
@@ -165,57 +176,72 @@ form.addEventListener("submit", async (e) => {
   botao.disabled = true;
 
   adicionar("user", mensagem);
-  
-if (mensagem.toLowerCase().startsWith("/imagem ")) {
-  const prompt = mensagem.slice(8).trim();
-  const aguarde = adicionar("bot", "🎨 Criando sua imagem...");
 
-  try {
-    const resposta = await fetch("/api/imagem", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ prompt })
-    });
+  // Reconhecimento de pedidos de imagem
+  const querImagem =
+    /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem) &&
+    /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);
 
-    if (!resposta.ok) {
-      const erro = await resposta.json();
-      throw new Error(erro.erro || "Falha na geração");
+  if (querImagem) {
+    const aguarde = adicionar("bot", "🎨 Criando sua imagem...");
+
+    try {
+      const resposta = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: mensagem
+        })
+      });
+
+      const data = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(data.error || "Falha na geração.");
+      }
+
+      if (!data.imagem) {
+        throw new Error("O gerador não retornou uma imagem.");
+      }
+
+      aguarde.textContent = "✨ Imagem criada!";
+
+      const img = document.createElement("img");
+      img.src = data.imagem;
+      img.alt = mensagem;
+
+      aguarde.appendChild(img);
+      chat.scrollTop = chat.scrollHeight;
+
+    } catch (erro) {
+      aguarde.textContent =
+        "Não consegui criar a imagem: " + erro.message;
     }
 
-    const blob = await resposta.blob();
-    const url = URL.createObjectURL(blob);
-
-    aguarde.textContent = "";
-
-    const img = document.createElement("img");
-    img.src = url;
-    img.alt = prompt;
-    img.style.width = "100%";
-    img.style.maxWidth = "400px";
-    img.style.borderRadius = "12px";
-
-    aguarde.appendChild(img);
-
-  } catch (erro) {
-    aguarde.textContent = "Não consegui criar: " + erro.message;
+    botao.disabled = false;
+    input.focus();
+    return;
   }
 
-  botao.disabled = false;
-  input.focus();
-  return;
-}
-
-  historico.push({ role: "user", content: mensagem });
+  // Conversa normal
+  historico.push({
+    role: "user",
+    content: mensagem
+  });
 
   const aguarde = adicionar("bot", "TITAN está pensando...");
 
   try {
     const r = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mensagens: historico })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        mensagens: historico
+      })
     });
 
     const data = await r.json();
@@ -225,27 +251,32 @@ if (mensagem.toLowerCase().startsWith("/imagem ")) {
     }
 
     aguarde.textContent = data.texto;
+
     historico.push({
       role: "assistant",
       content: data.texto
     });
 
   } catch (err) {
-    aguarde.textContent = "Não consegui responder: " + err.message;
+    aguarde.textContent =
+      "Não consegui responder: " + err.message;
+
     historico.pop();
   }
 
   botao.disabled = false;
   input.focus();
 });
+
 </script>
-  <script>
+
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/service-worker.js");
   });
 }
-  </script>
+</script>
 
 </body>
 </html>

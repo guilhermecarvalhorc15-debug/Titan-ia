@@ -10,9 +10,7 @@
   <title>TITAN AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -111,9 +109,7 @@ button {
   background: linear-gradient(135deg,#ad52f5,#7028bd);
 }
 
-button:disabled {
-  opacity: .5;
-}
+button:disabled { opacity: .5; }
 
 footer {
   text-align: center;
@@ -178,47 +174,6 @@ form.addEventListener("submit", async (e) => {
   adicionar("user", mensagem);
 
   // Reconhecimento de pedidos de imagem
-  const querMusica =
-  /(música|musica|canção|cancao|som)/i.test(mensagem) &&
-  /(cria|crie|gerar|gera|gere|faz|faça|faca|quero)/i.test(mensagem);
-
-if (querMusica) {
-  const aguarde = adicionar("bot", "🎵 TITAN está criando sua música...");
-
-  try {
-    const resposta = await fetch("/api/generate-music", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ prompt: mensagem })
-    });
-
-    if (!resposta.ok) {
-      const erro = await resposta.json();
-      throw new Error(erro.error || "Falha ao gerar música.");
-    }
-
-    const audioBlob = await resposta.blob();
-    const audioUrl = URL.createObjectURL(audioBlob);
-
-    aguarde.textContent = "🎶 Sua música está pronta!";
-
-    const player = document.createElement("audio");
-    player.controls = true;
-    player.src = audioUrl;
-    player.style.width = "100%";
-
-    aguarde.appendChild(player);
-
-  } catch (erro) {
-    aguarde.textContent = "Não consegui gerar a música: " + erro.message;
-  }
-
-  botao.disabled = false;
-  input.focus();
-  return;
-}
   const querImagem =
     /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem) &&
     /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);
@@ -232,9 +187,7 @@ if (querMusica) {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          prompt: mensagem
-        })
+        body: JSON.stringify({ prompt: mensagem })
       });
 
       const data = await resposta.json();
@@ -280,9 +233,7 @@ if (querMusica) {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        mensagens: historico
-      })
+      body: JSON.stringify({ mensagens: historico })
     });
 
     const data = await r.json();
@@ -308,7 +259,6 @@ if (querMusica) {
   botao.disabled = false;
   input.focus();
 });
-
 </script>
 
 <script>

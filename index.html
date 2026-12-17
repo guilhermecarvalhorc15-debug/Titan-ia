@@ -518,10 +518,11 @@ form.addEventListener("submit", async (e) => {
     aguarde.textContent = data.texto;
 
     historico.push({
-      localStorage.setItem("titan_historico", JSON.stringify(historico));
-      role: "assistant",
-      content: data.texto
-    });
+  role: "assistant",
+  content: data.texto
+});
+
+localStorage.setItem("titan_historico", JSON.stringify(historico));
 
   } catch (err) {
     aguarde.textContent =

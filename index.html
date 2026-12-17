@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080817">
+<meta name="theme-color" content="#050510">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon.png">
 <title>TITAN AI</title>
@@ -12,192 +12,263 @@
 <style>
 *{box-sizing:border-box}
 :root{
-  --bg:#080817;
-  --panel:#111126;
-  --purple:#9b5cff;
-  --blue:#398cff;
-  --text:#f5f3ff;
-  --muted:#9292ad;
+ --bg:#050510;--panel:#0c1024;--purple:#a52cff;
+ --blue:#168cff;--text:#f5f3ff;--muted:#a4aacb;
 }
 body{
-  margin:0;height:100dvh;overflow:hidden;
-  display:flex;flex-direction:column;
-  background:
-  radial-gradient(ellipse at 50% 0%,#30205d 0%,transparent 48%),
-  var(--bg);
-  color:var(--text);font-family:system-ui,sans-serif;
+ margin:0;height:100dvh;overflow:hidden;display:flex;
+ flex-direction:column;color:var(--text);
+ font-family:Arial,system-ui,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 25%,#25105b66,transparent 40%),
+ radial-gradient(ellipse at 90% 50%,#063e8050,transparent 45%),
+ var(--bg);
 }
 header{
-  height:68px;flex-shrink:0;padding:0 18px;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid #ffffff12;
-  background:#09091acc;backdrop-filter:blur(18px);
+ height:68px;flex-shrink:0;display:flex;align-items:center;
+ justify-content:space-between;padding:0 17px;
+ border-bottom:1px solid #5544ff88;
+ background:#080817ee;position:relative;z-index:2;
 }
-.brand{display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:10px}
 .logo{
-  width:42px;height:42px;border-radius:14px;
-  display:grid;place-items:center;font-size:23px;
-  background:linear-gradient(135deg,#a45cff,#347dff);
-  box-shadow:0 0 24px #8b4cff66;
+ width:39px;height:39px;display:grid;place-items:center;
+ font-size:29px;color:#b78aff;
+ text-shadow:0 0 18px #a52cff;
 }
-.brand h1{font-size:18px;letter-spacing:2px;margin:0}
-.brand small{font-size:10px;color:var(--muted)}
-.status{font-size:11px;color:#80e8b0}
-main{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 25px}
-.dashboard{max-width:650px;margin:auto}
+.brand h1{font-size:19px;letter-spacing:2px;margin:0}
+.brand small{font-size:9px;color:#aaa9d0;letter-spacing:1px}
+.online{font-size:11px;color:#8cf4bd}
+.online span{color:#36f5a0;text-shadow:0 0 12px #36f5a0}
+main{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 24px}
+.container{max-width:760px;margin:auto}
 .hero{
-  text-align:center;padding:20px 10px 24px;
-  border:1px solid #ffffff12;border-radius:25px;
-  background:linear-gradient(145deg,#191633,#101a32);
-  box-shadow:0 15px 45px #0005;
+ position:relative;overflow:hidden;min-height:245px;
+ display:flex;align-items:center;gap:12px;
+ padding:22px 17px;border-radius:22px;
+ border:1px solid #553bff88;
+ background:
+ radial-gradient(circle at 25% 50%,#31206e 0%,transparent 45%),
+ linear-gradient(120deg,#0d1230,#09091b);
+ box-shadow:0 0 25px #522cff22,inset 0 0 30px #1d39a522;
+}
+.robot-area{
+ flex:0 0 43%;display:flex;align-items:center;justify-content:center;
+ min-width:0;
 }
 .robot{
-  width:112px;height:112px;margin:0 auto 15px;
-  display:grid;place-items:center;font-size:66px;
-  border-radius:35px;
-  background:radial-gradient(circle,#573a91,#17254b 72%);
-  border:1px solid #a779ff66;
-  box-shadow:0 0 45px #8750ff55;
-  animation:float 4s ease-in-out infinite;
+ width:150px;height:165px;position:relative;
+ display:flex;align-items:center;justify-content:center;
 }
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
+.robot svg{width:100%;height:100%;filter:drop-shadow(0 0 13px #497dff)}
+.orbit{
+ position:absolute;width:145px;height:145px;border-radius:50%;
+ border:1px solid #a34bff88;
+ box-shadow:0 0 22px #8c35ff44;
+ animation:spin 12s linear infinite;
 }
-.hero h2{font-size:26px;margin:8px 0}
-.hero h2 span{
-  background:linear-gradient(90deg,#c18aff,#5bbdff);
-  background-clip:text;-webkit-background-clip:text;color:transparent;
+.orbit:before{
+ content:"";position:absolute;top:8px;left:18px;
+ width:9px;height:9px;border-radius:50%;
+ background:#58caff;box-shadow:0 0 15px #58caff;
 }
-.hero p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 18px}
-.tag{
-  display:inline-block;padding:7px 13px;border-radius:30px;
-  border:1px solid #9b72ff55;background:#9b72ff16;
-  color:#c6a8ff;font-size:10px;letter-spacing:1px;
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-copy{flex:1;min-width:0}
+.hero-copy .hello{
+ font-size:clamp(27px,7vw,39px);font-weight:800;
+ color:#50baff;margin:0 0 4px;
+}
+.hero-copy h2{font-size:clamp(18px,4.8vw,25px);margin:0 0 10px}
+.hero-copy h2 span{
+ color:#c06aff;text-shadow:0 0 15px #a52cff77;
+}
+.hero-copy p{font-size:12px;line-height:1.5;color:#c3c6e5;margin:0 0 15px}
+.prompt-label{
+ border:1px solid #a34aff;border-radius:10px;
+ padding:10px 9px;text-align:center;font-size:11px;
+ box-shadow:0 0 13px #922bff44;
 }
 .section-title{
-  margin:24px 3px 12px;font-size:13px;
-  color:#c9c5e5;letter-spacing:1px;
+ margin:23px 3px 12px;font-size:13px;
+ letter-spacing:1px;color:#ded9ff;
 }
-.features{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
-}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .feature{
-  min-height:100px;padding:15px;text-align:left;
-  border:1px solid #ffffff14;border-radius:18px;
-  background:linear-gradient(145deg,#17172e,#11182b);
-  color:var(--text);cursor:pointer;
-  transition:.2s;
+ min-height:105px;padding:15px 10px;
+ border-radius:16px;text-align:left;color:white;
+ border:1px solid #7e47ff88;
+ background:linear-gradient(145deg,#11132d,#0a1022);
+ box-shadow:inset 0 0 18px #4922a522,0 0 12px #4622a522;
+ cursor:pointer;transition:.2s;
 }
-.feature:active{transform:scale(.97);border-color:var(--purple)}
-.feature .ico{font-size:23px;display:block;margin-bottom:9px}
-.feature strong{font-size:13px;display:block}
-.feature small{font-size:10px;color:var(--muted)}
-.panel{
-  margin-top:20px;padding:17px;border-radius:19px;
-  background:#111126;border:1px solid #ffffff12;
+.feature:active{transform:scale(.97);border-color:#55c8ff}
+.feature .icon{
+ display:block;font-size:25px;margin-bottom:9px;
+ color:#53c7ff;text-shadow:0 0 13px #168cff;
 }
-.panel h3{font-size:13px;margin:0 0 12px}
-.panel p{font-size:12px;color:var(--muted);margin:0}
-#chat{display:flex;flex-direction:column;gap:13px;margin-top:20px}
+.feature strong{display:block;font-size:13px}
+.feature small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.history-head{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:23px 3px 10px;
+}
+.history-head strong{font-size:14px}
+.history-head button{
+ background:none;border:0;color:#c45aff;font-size:12px;
+}
+.history-list{display:flex;flex-direction:column;gap:7px}
+.history-item{
+ padding:12px;border-radius:13px;
+ border:1px solid #4e49a766;background:#0b1025;
+ font-size:12px;color:#e8e7ff;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
 .msg{
-  max-width:90%;padding:13px 15px;border-radius:17px;
-  font-size:14px;line-height:1.6;white-space:pre-wrap;
-  overflow-wrap:anywhere;animation:appear .2s ease;
+ max-width:88%;padding:13px 15px;border-radius:17px;
+ font-size:14px;line-height:1.55;white-space:pre-wrap;
+ overflow-wrap:anywhere;animation:appear .2s ease;
 }
-.bot{align-self:flex-start;background:#19192f;border:1px solid #ffffff12;border-top-left-radius:5px}
-.user{align-self:flex-end;background:linear-gradient(135deg,#7546ce,#356fd0);border-top-right-radius:5px}
-.msg img{display:block;width:100%;max-width:400px;border-radius:13px;margin-top:12px}
+.bot{
+ align-self:flex-start;background:#11162c;
+ border:1px solid #7044d866;border-top-left-radius:4px;
+}
+.user{
+ align-self:flex-end;
+ background:linear-gradient(135deg,#6424bd,#174fbb);
+ border:1px solid #a46aff88;border-top-right-radius:4px;
+}
+.msg img{display:block;width:100%;max-width:400px;border-radius:12px;margin-top:12px}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .composer-area{
-  flex-shrink:0;padding:10px 14px 7px;
-  background:linear-gradient(transparent,#080817 25%);
+ flex-shrink:0;padding:9px 13px 5px;
+ background:linear-gradient(transparent,#050510 20%);
 }
 #form{
-  max-width:700px;margin:auto;display:flex;align-items:center;
-  gap:9px;padding:7px;border-radius:19px;
-  background:#17172d;border:1px solid #ffffff20;
+ max-width:760px;margin:auto;display:flex;align-items:center;
+ gap:8px;padding:7px;border-radius:17px;
+ border:1px solid #a343ff;
+ background:#090b1b;
+ box-shadow:0 0 15px #812cff66,0 0 8px #168cff44;
 }
+.spark{font-size:22px;color:#a76aff;padding:0 5px}
 #msg{
-  flex:1;min-width:0;padding:12px;border:0;outline:0;
-  background:transparent;color:white;font:inherit;font-size:14px;
+ flex:1;min-width:0;padding:12px 4px;
+ border:0;outline:0;background:transparent;
+ color:white;font:inherit;font-size:14px;
 }
-#msg::placeholder{color:#777792}
+#msg::placeholder{color:#9299c3}
 #enviar{
-  width:44px;height:44px;border:0;border-radius:14px;
-  color:white;font-size:20px;cursor:pointer;
-  background:linear-gradient(135deg,#a45cff,#438dff);
+ width:43px;height:43px;border:0;border-radius:12px;
+ color:white;font-size:20px;cursor:pointer;
+ background:linear-gradient(135deg,#a52cff,#315cff);
+ box-shadow:0 0 15px #843aff88;
 }
 #enviar:disabled{opacity:.5}
-footer{text-align:center;padding:9px;color:#686884;font-size:9px;letter-spacing:1px}
-@media(max-width:380px){
-  main{padding:13px 11px}
-  .hero h2{font-size:23px}
-  .feature{padding:12px}
+footer{text-align:center;color:#777b9e;font-size:9px;padding:8px}
+@media(max-width:430px){
+ main{padding:12px 10px 20px}
+ .hero{padding:15px 10px;min-height:220px}
+ .robot{width:115px;height:140px}
+ .orbit{width:112px;height:112px}
+ .features{gap:8px}
+ .feature{min-height:98px;padding:12px 9px}
+ .msg{max-width:93%}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="brand">
-    <div class="logo">✦</div>
-    <div>
-      <h1>TITAN AI</h1>
-      <small>INTELIGÊNCIA EM EVOLUÇÃO</small>
-    </div>
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div>
+   <h1>TITAN AI</h1>
+   <small>INTELIGÊNCIA EM EVOLUÇÃO</small>
   </div>
-  <div class="status">● ONLINE</div>
+ </div>
+ <div class="online"><span>●</span> Online</div>
 </header>
 
 <main>
-  <div class="dashboard">
-    <section class="hero" id="welcome">
-      <div class="robot">🤖</div>
-      <span class="tag">SISTEMA TITAN ATIVO</span>
-      <h2>Olá! Eu sou a <span>TITAN.</span></h2>
-      <p>Sua inteligência artificial pessoal.<br>Pronta para transformar suas ideias em realidade.</p>
-    </section>
-
-    <div class="section-title">✦ CENTRAL DE RECURSOS</div>
-    <div class="features">
-      <button class="feature" data-prompt="Vamos conversar!">
-        <span class="ico">💬</span>
-        <strong>Conversar</strong>
-        <small>Fale com a TITAN</small>
-      </button>
-      <button class="feature" data-prompt="Crie uma imagem de uma cidade futurista.">
-        <span class="ico">🎨</span>
-        <strong>Criar imagens</strong>
-        <small>Transforme ideias em arte</small>
-      </button>
-      <button class="feature" data-prompt="Me dê ideias criativas para um projeto.">
-        <span class="ico">⚡</span>
-        <strong>Criatividade</strong>
-        <small>Novas possibilidades</small>
-      </button>
-      <button class="feature" data-prompt="Me ensine algo interessante.">
-        <span class="ico">🧠</span>
-        <strong>Aprender</strong>
-        <small>Descubra algo novo</small>
-      </button>
+ <div class="container">
+  <section class="hero" id="welcome">
+   <div class="robot-area">
+    <div class="robot">
+     <div class="orbit"></div>
+     <svg viewBox="0 0 150 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+       <linearGradient id="metal" x1="20" y1="20" x2="130" y2="150">
+        <stop stop-color="#e3eaff"/>
+        <stop offset=".45" stop-color="#7189c7"/>
+        <stop offset="1" stop-color="#18264e"/>
+       </linearGradient>
+       <linearGradient id="visor" x1="35" y1="40" x2="110" y2="85">
+        <stop stop-color="#152c70"/>
+        <stop offset=".5" stop-color="#080d28"/>
+        <stop offset="1" stop-color="#293e8e"/>
+       </linearGradient>
+      </defs>
+      <path d="M35 95 Q12 105 17 155 L130 155 Q138 110 112 95Z" fill="url(#metal)" stroke="#6c9dff" stroke-width="2"/>
+      <path d="M48 105 L75 128 L101 105" stroke="#b8d5ff" stroke-width="3"/>
+      <path d="M43 35 Q43 13 75 12 Q110 13 111 40 L106 88 Q100 110 75 110 Q49 108 44 88Z" fill="url(#metal)" stroke="#a8caff" stroke-width="2"/>
+      <path d="M39 48 Q75 27 115 48 L109 77 Q75 98 42 77Z" fill="url(#visor)" stroke="#3f9fff" stroke-width="2"/>
+      <path d="M51 61 L65 57 M85 57 L100 61" stroke="#54cfff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M42 47 L28 58 L30 79 L44 84 M109 47 L123 58 L120 79 L108 84" stroke="#75aaff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="75" cy="18" r="5" fill="#b77aff"/>
+      <path d="M62 111 L75 128 L88 111" fill="#243a70" stroke="#6da8ff" stroke-width="2"/>
+      <circle cx="75" cy="143" r="5" fill="#55caff"/>
+     </svg>
     </div>
+   </div>
+   <div class="hero-copy">
+    <div class="hello">Olá!</div>
+    <h2>Eu sou a <span>TITAN.</span></h2>
+    <p>Sua inteligência artificial sempre ao seu lado.</p>
+    <div class="prompt-label">O que vamos criar hoje? ›</div>
+   </div>
+  </section>
 
-    <div class="panel">
-      <h3>◈ NÚCLEO DE INTELIGÊNCIA</h3>
-      <p>Memória local ativa · Conversação inteligente · Geração de imagens</p>
-    </div>
-
-    <div id="chat"></div>
+  <div class="section-title">✦ O QUE VOCÊ GOSTARIA DE FAZER?</div>
+  <div class="features">
+   <button class="feature" data-prompt="Vamos conversar!">
+    <span class="icon">▤</span>
+    <strong>Conversar</strong>
+    <small>Fale comigo</small>
+   </button>
+   <button class="feature" data-prompt="Crie uma imagem de uma paisagem futurista.">
+    <span class="icon">▧</span>
+    <strong>Criar imagens</strong>
+    <small>Transforme ideias</small>
+   </button>
+   <button class="feature" data-prompt="Me dê ideias criativas para um projeto.">
+    <span class="icon">✧</span>
+    <strong>Explorar ideias</strong>
+    <small>Descubra mais</small>
+   </button>
+   <button class="feature" data-prompt="Me ajude a resolver um problema.">
+    <span class="icon">ϟ</span>
+    <strong>Resolver problemas</strong>
+    <small>Pense comigo</small>
+   </button>
   </div>
+
+  <div class="history-head">
+   <strong>◷ Histórico recente</strong>
+   <button type="button" id="clearHistory">Limpar histórico</button>
+  </div>
+  <div class="history-list" id="historyList"></div>
+  <div id="chat"></div>
+ </div>
 </main>
 
 <div class="composer-area">
-  <form id="form">
-    <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off" required>
-    <button id="enviar" type="submit">➤</button>
-  </form>
-  <footer>TITAN AI • SISTEMA ONLINE</footer>
+ <form id="form">
+  <span class="spark">✦</span>
+  <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off" required>
+  <button id="enviar" type="submit">➤</button>
+ </form>
+ <footer>TITAN AI • SISTEMA ONLINE</footer>
 </div>
 
 <script>
@@ -206,94 +277,135 @@ const form=document.getElementById("form");
 const input=document.getElementById("msg");
 const botao=document.getElementById("enviar");
 const welcome=document.getElementById("welcome");
+const historyList=document.getElementById("historyList");
 
-let historico=JSON.parse(localStorage.getItem("titan_historico")||"[]");
+let historico=[];
+try{
+ historico=JSON.parse(localStorage.getItem("titan_historico")||"[]");
+ if(!Array.isArray(historico))historico=[];
+}catch(e){historico=[];}
+
+function salvarHistorico(){
+ localStorage.setItem("titan_historico",JSON.stringify(historico));
+ atualizarHistorico();
+}
 
 function adicionar(classe,texto){
-  const d=document.createElement("div");
-  d.className="msg "+classe;
-  d.textContent=texto;
-  chat.appendChild(d);
-  chat.scrollTop=chat.scrollHeight;
-  return d;
+ const d=document.createElement("div");
+ d.className="msg "+classe;
+ d.textContent=texto;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+function atualizarHistorico(){
+ historyList.innerHTML="";
+ const mensagens=historico.filter(m=>m.role==="user").slice(-3).reverse();
+ mensagens.forEach(m=>{
+  const item=document.createElement("div");
+  item.className="history-item";
+  item.textContent="✦  "+m.content;
+  historyList.appendChild(item);
+ });
+}
+
+function restaurarConversa(){
+ if(historico.length===0)return;
+ if(welcome)welcome.remove();
+ historico.forEach(m=>{
+  if(!m||typeof m.content!=="string")return;
+  adicionar(m.role==="user"?"user":"bot",m.content);
+ });
 }
 
 document.querySelectorAll(".feature").forEach(b=>{
-  b.addEventListener("click",()=>{
-    input.value=b.dataset.prompt;
-    form.requestSubmit();
-  });
+ b.addEventListener("click",()=>{
+  input.value=b.dataset.prompt;
+  form.requestSubmit();
+ });
 });
 
+document.getElementById("clearHistory").addEventListener("click",()=>{
+ if(!confirm("Deseja apagar toda a memória de conversa da TITAN neste aparelho?"))return;
+ historico=[];
+ salvarHistorico();
+ chat.innerHTML="";
+ if(!document.getElementById("welcome")){
+  location.reload();
+ }
+});
+
+restaurarConversa();
+atualizarHistorico();
+
 form.addEventListener("submit",async e=>{
-  e.preventDefault();
-  const mensagem=input.value.trim();
-  if(!mensagem||botao.disabled)return;
+ e.preventDefault();
+ const mensagem=input.value.trim();
+ if(!mensagem||botao.disabled)return;
 
-  if(welcome)welcome.remove();
-  input.value="";
-  botao.disabled=true;
-  adicionar("user",mensagem);
+ if(welcome)welcome.remove();
+ input.value="";
+ botao.disabled=true;
+ adicionar("user",mensagem);
 
-  const querImagem=
-    /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem)&&
-    /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);
+ const querImagem=
+ /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem)&&
+ /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);
 
-  if(querImagem){
-    const aguarde=adicionar("bot","🎨 Criando sua imagem...");
-    try{
-      const resposta=await fetch("/api/generate-image",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({prompt:mensagem})
-      });
-      const data=await resposta.json();
-      if(!resposta.ok)throw new Error(data.error||"Falha na geração.");
-      if(!data.imagem)throw new Error("Imagem não recebida.");
-
-      aguarde.textContent="✨ Imagem criada!";
-      const img=document.createElement("img");
-      img.src=data.imagem;
-      img.alt=mensagem;
-      aguarde.appendChild(img);
-    }catch(erro){
-      aguarde.textContent="Não consegui criar a imagem: "+erro.message;
-    }
-    botao.disabled=false;
-    input.focus();
-    return;
-  }
-
-  historico.push({role:"user",content:mensagem});
-  localStorage.setItem("titan_historico",JSON.stringify(historico));
-  const aguarde=adicionar("bot","TITAN está pensando...");
-
+ if(querImagem){
+  const aguarde=adicionar("bot","🎨 Criando sua imagem...");
   try{
-    const r=await fetch("/api/chat",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({mensagens:historico})
-    });
-    const data=await r.json();
-    if(!r.ok)throw new Error(data.texto||"Erro na conexão.");
-
-    aguarde.textContent=data.texto;
-    historico.push({role:"assistant",content:data.texto});
-    localStorage.setItem("titan_historico",JSON.stringify(historico));
-  }catch(err){
-    aguarde.textContent="Não consegui responder: "+err.message;
-    historico.pop();
-    localStorage.setItem("titan_historico",JSON.stringify(historico));
+   const resposta=await fetch("/api/generate-image",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt:mensagem})
+   });
+   const data=await resposta.json();
+   if(!resposta.ok)throw new Error(data.error||"Falha na geração.");
+   if(!data.imagem)throw new Error("Imagem não recebida.");
+   aguarde.textContent="✨ Imagem criada!";
+   const img=document.createElement("img");
+   img.src=data.imagem;
+   img.alt=mensagem;
+   aguarde.appendChild(img);
+  }catch(erro){
+   aguarde.textContent="Não consegui criar a imagem: "+erro.message;
   }
-
   botao.disabled=false;
   input.focus();
+  return;
+ }
+
+ historico.push({role:"user",content:mensagem});
+ salvarHistorico();
+ const aguarde=adicionar("bot","TITAN está pensando...");
+
+ try{
+  const r=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({mensagens:historico})
+  });
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.texto||"Erro na conexão.");
+  aguarde.textContent=data.texto;
+  historico.push({role:"assistant",content:data.texto});
+  salvarHistorico();
+ }catch(err){
+  aguarde.textContent="Não consegui responder: "+err.message;
+  historico.pop();
+  salvarHistorico();
+ }
+
+ botao.disabled=false;
+ input.focus();
 });
 
 if("serviceWorker"in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("/service-worker.js");
-  });
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/service-worker.js");
+ });
 }
 </script>
 </body>

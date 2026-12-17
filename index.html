@@ -496,6 +496,7 @@ form.addEventListener("submit", async (e) => {
     role: "user",
     content: mensagem
   });
+  localStorage.setItem("titan_historico", JSON.stringify(historico));
 
   const aguarde = adicionar("bot", "TITAN está pensando...");
 

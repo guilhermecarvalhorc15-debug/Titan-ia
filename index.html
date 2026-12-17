@@ -3,119 +3,329 @@
 <html lang="pt-BR">
 <head>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#100820">
+  <meta name="theme-color" content="#090d1b">
   <link rel="apple-touch-icon" href="/icon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TITAN AI</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #090d1b;
+  --panel: #11182a;
+  --purple: #9b72ff;
+  --blue: #55b9ff;
+  --text: #f4f2ff;
+  --muted: #929bb2;
+}
 
 body {
   margin: 0;
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #100820;
-  color: #fff;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -20%, #30205c 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
   font-family: system-ui, sans-serif;
 }
 
+/* TOPO */
+
 header {
-  padding: 20px;
-  background: linear-gradient(135deg,#32105c,#170b2b);
-  border-bottom: 1px solid #7135ad;
-  text-align: center;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  border-bottom: 1px solid #ffffff12;
+  background: #090d1bcc;
+  backdrop-filter: blur(18px);
 }
 
-header h1 {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #9864ff, #397de9);
+  box-shadow: 0 0 25px #8155ff55;
+  font-size: 22px;
+}
+
+.brand h1 {
   margin: 0;
-  font-size: 27px;
-  letter-spacing: 4px;
-  color: #d6a5ff;
-  text-shadow: 0 0 15px #9b42ff;
+  font-size: 19px;
+  letter-spacing: 2px;
 }
 
-header p {
-  margin: 5px 0 0;
-  color: #bda1d8;
-  font-size: 13px;
+.brand small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
 }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #9ce8c0;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #48d99b;
+  box-shadow: 0 0 10px #48d99b;
+}
+
+/* ÁREA DE CONVERSA */
 
 #chat {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 18px;
+  padding: 30px 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
+  scroll-behavior: smooth;
 }
+
+.welcome {
+  margin: auto auto 15px;
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  animation: appear .5s ease;
+}
+
+.welcome-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  font-size: 38px;
+  background: linear-gradient(135deg, #30205a, #152d55);
+  border: 1px solid #a27cff55;
+  box-shadow: 0 0 45px #8055ff25;
+}
+
+.welcome h2 {
+  margin: 0;
+  font-size: clamp(25px, 6vw, 34px);
+  letter-spacing: -.8px;
+}
+
+.welcome h2 span {
+  background: linear-gradient(90deg, #b38aff, #65bdff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 25px;
+}
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  text-align: left;
+}
+
+.suggestion {
+  padding: 14px;
+  min-height: 75px;
+  border: 1px solid #ffffff15;
+  border-radius: 15px;
+  background: #151d30;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: .2s;
+}
+
+.suggestion:hover {
+  border-color: #9874ff;
+  background: #202744;
+}
+
+.suggestion strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.suggestion span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* MENSAGENS */
 
 .msg {
   max-width: 85%;
-  padding: 13px 17px;
-  border-radius: 18px;
-  line-height: 1.5;
+  padding: 14px 17px;
+  border-radius: 19px;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  animation: appear .25s ease;
+  font-size: 14px;
 }
 
 .bot {
-  background: #251538;
-  border: 1px solid #59347b;
   align-self: flex-start;
+  background: #151d30;
+  border: 1px solid #ffffff12;
+  border-top-left-radius: 5px;
 }
 
 .user {
-  background: linear-gradient(135deg,#8e35dc,#5b28a8);
   align-self: flex-end;
+  background: linear-gradient(135deg, #7651d8, #426bd1);
+  border: 1px solid #a58aff55;
+  border-top-right-radius: 5px;
+  box-shadow: 0 5px 20px #4d55bd22;
 }
 
 .msg img {
   display: block;
   width: 100%;
   max-width: 400px;
-  border-radius: 12px;
-  margin-top: 5px;
+  border-radius: 13px;
+  margin-top: 12px;
+}
+
+/* ÁREA DE ENVIO */
+
+.composer-area {
+  flex-shrink: 0;
+  padding: 12px 16px 8px;
+  background: linear-gradient(transparent, #090d1b 25%);
 }
 
 #form {
   display: flex;
-  gap: 9px;
-  padding: 14px;
-  background: #190d29;
-  border-top: 1px solid #45245f;
+  align-items: center;
+  gap: 10px;
+  max-width: 750px;
+  margin: auto;
+  padding: 8px;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  background: #151d30;
+  box-shadow: 0 8px 35px #0005;
+  transition: border .2s;
+}
+
+#form:focus-within {
+  border-color: #9574ff;
+  box-shadow: 0 0 0 3px #9574ff18;
 }
 
 #msg {
   flex: 1;
   min-width: 0;
-  padding: 14px;
-  border-radius: 15px;
-  border: 1px solid #7541a0;
-  background: #241532;
-  color: white;
-  outline: none;
-  font-size: 16px;
-}
-
-button {
-  padding: 0 19px;
+  padding: 12px;
   border: 0;
-  border-radius: 15px;
+  outline: none;
+  background: transparent;
   color: white;
-  font-weight: bold;
-  background: linear-gradient(135deg,#ad52f5,#7028bd);
+  font: inherit;
+  font-size: 15px;
 }
 
-button:disabled { opacity: .5; }
+#msg::placeholder {
+  color: #7f8aa3;
+}
+
+#enviar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a17aff, #568cff);
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#enviar:active {
+  transform: scale(.93);
+}
+
+#enviar:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
 
 footer {
+  padding: 9px 10px 12px;
   text-align: center;
-  color: #8f6baa;
-  font-size: 11px;
-  padding: 7px;
+  color: #68748e;
+  font-size: 10px;
+  letter-spacing: .6px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  header {
+    padding: 0 15px;
+  }
+
+  #chat {
+    padding: 22px 13px;
+  }
+
+  .suggestions {
+    gap: 8px;
+  }
+
+  .suggestion {
+    padding: 11px;
+  }
+
+  .msg {
+    max-width: 91%;
+  }
 }
 </style>
 </head>
@@ -123,34 +333,85 @@ footer {
 <body>
 
 <header>
-  <h1>✦ TITAN AI ✦</h1>
-  <p>Sua inteligência, do seu jeito.</p>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>TITAN AI</h1>
+      <small>SUA INTELIGÊNCIA ARTIFICIAL</small>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="status-dot"></span>
+    Online
+  </div>
 </header>
 
 <div id="chat">
-  <div class="msg bot">
-    Olá! Eu sou a TITAN. 💜
-    Como posso te ajudar hoje?
+
+  <div class="welcome" id="welcome">
+    <div class="welcome-icon">✦</div>
+
+    <h2>Olá, eu sou a <span>TITAN.</span></h2>
+
+    <p>
+      Sua inteligência artificial pessoal.<br>
+      O que vamos descobrir hoje?
+    </p>
+
+    <div class="suggestions">
+      <button class="suggestion" type="button"
+        data-prompt="Me ensine algo interessante hoje.">
+        <strong>✧ Aprender algo</strong>
+        <span>Descubra algo novo.</span>
+      </button>
+
+      <button class="suggestion" type="button"
+        data-prompt="Me ajude a ter ideias criativas.">
+        <strong>✧ Criatividade</strong>
+        <span>Vamos criar alguma coisa.</span>
+      </button>
+
+      <button class="suggestion" type="button"
+        data-prompt="Me ajude a resolver um problema.">
+        <strong>✧ Resolver problemas</strong>
+        <span>Pense comigo.</span>
+      </button>
+
+      <button class="suggestion" type="button"
+        data-prompt="Crie uma imagem de uma paisagem futurista.">
+        <strong>✧ Criar imagem</strong>
+        <span>Transforme ideias em arte.</span>
+      </button>
+    </div>
   </div>
+
 </div>
 
-<form id="form">
-  <input
-    id="msg"
-    placeholder="Converse com a TITAN..."
-    autocomplete="off"
-    required
-  >
-  <button id="enviar" type="submit">➤</button>
-</form>
+<div class="composer-area">
+  <form id="form">
+    <input
+      id="msg"
+      placeholder="Converse com a TITAN..."
+      autocomplete="off"
+      required
+    >
 
-<footer>TITAN AI • INTELIGÊNCIA ARTIFICIAL</footer>
+    <button id="enviar" type="submit">➤</button>
+  </form>
+
+  <footer>
+    TITAN AI • INTELIGÊNCIA EM EVOLUÇÃO
+  </footer>
+</div>
 
 <script>
 const chat = document.getElementById("chat");
 const form = document.getElementById("form");
 const input = document.getElementById("msg");
 const botao = document.getElementById("enviar");
+const welcome = document.getElementById("welcome");
+
 const historico = [];
 
 function adicionar(classe, texto) {
@@ -162,11 +423,23 @@ function adicionar(classe, texto) {
   return d;
 }
 
+// Sugestões da tela inicial
+document.querySelectorAll(".suggestion").forEach(botaoSugestao => {
+  botaoSugestao.addEventListener("click", () => {
+    input.value = botaoSugestao.dataset.prompt;
+    form.requestSubmit();
+  });
+});
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const mensagem = input.value.trim();
-  if (!mensagem) return;
+  if (!mensagem || botao.disabled) return;
+
+  if (welcome) {
+    welcome.remove();
+  }
 
   input.value = "";
   botao.disabled = true;
@@ -219,7 +492,7 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  // Conversa normal
+  // Conversa normal com Groq
   historico.push({
     role: "user",
     content: mensagem

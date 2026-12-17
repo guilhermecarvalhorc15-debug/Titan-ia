@@ -2,547 +2,299 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#090d1b">
-  <link rel="apple-touch-icon" href="/icon.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TITAN AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080817">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon.png">
+<title>TITAN AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+:root{
+  --bg:#080817;
+  --panel:#111126;
+  --purple:#9b5cff;
+  --blue:#398cff;
+  --text:#f5f3ff;
+  --muted:#9292ad;
 }
-
-:root {
-  --bg: #090d1b;
-  --panel: #11182a;
-  --purple: #9b72ff;
-  --blue: #55b9ff;
-  --text: #f4f2ff;
-  --muted: #929bb2;
-}
-
-body {
-  margin: 0;
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+body{
+  margin:0;height:100dvh;overflow:hidden;
+  display:flex;flex-direction:column;
   background:
-    radial-gradient(ellipse at 50% -20%, #30205c 0%, transparent 55%),
-    var(--bg);
-  color: var(--text);
-  font-family: system-ui, sans-serif;
+  radial-gradient(ellipse at 50% 0%,#30205d 0%,transparent 48%),
+  var(--bg);
+  color:var(--text);font-family:system-ui,sans-serif;
 }
-
-/* TOPO */
-
-header {
-  height: 72px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  border-bottom: 1px solid #ffffff12;
-  background: #090d1bcc;
-  backdrop-filter: blur(18px);
+header{
+  height:68px;flex-shrink:0;padding:0 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
+  background:#09091acc;backdrop-filter:blur(18px);
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;font-size:23px;
+  background:linear-gradient(135deg,#a45cff,#347dff);
+  box-shadow:0 0 24px #8b4cff66;
 }
-
-.logo {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #9864ff, #397de9);
-  box-shadow: 0 0 25px #8155ff55;
-  font-size: 22px;
+.brand h1{font-size:18px;letter-spacing:2px;margin:0}
+.brand small{font-size:10px;color:var(--muted)}
+.status{font-size:11px;color:#80e8b0}
+main{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 25px}
+.dashboard{max-width:650px;margin:auto}
+.hero{
+  text-align:center;padding:20px 10px 24px;
+  border:1px solid #ffffff12;border-radius:25px;
+  background:linear-gradient(145deg,#191633,#101a32);
+  box-shadow:0 15px 45px #0005;
 }
-
-.brand h1 {
-  margin: 0;
-  font-size: 19px;
-  letter-spacing: 2px;
+.robot{
+  width:112px;height:112px;margin:0 auto 15px;
+  display:grid;place-items:center;font-size:66px;
+  border-radius:35px;
+  background:radial-gradient(circle,#573a91,#17254b 72%);
+  border:1px solid #a779ff66;
+  box-shadow:0 0 45px #8750ff55;
+  animation:float 4s ease-in-out infinite;
 }
-
-.brand small {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .5px;
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
 }
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #9ce8c0;
-  font-size: 12px;
+.hero h2{font-size:26px;margin:8px 0}
+.hero h2 span{
+  background:linear-gradient(90deg,#c18aff,#5bbdff);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
 }
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #48d99b;
-  box-shadow: 0 0 10px #48d99b;
+.hero p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 18px}
+.tag{
+  display:inline-block;padding:7px 13px;border-radius:30px;
+  border:1px solid #9b72ff55;background:#9b72ff16;
+  color:#c6a8ff;font-size:10px;letter-spacing:1px;
 }
-
-/* ÁREA DE CONVERSA */
-
-#chat {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 30px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  scroll-behavior: smooth;
+.section-title{
+  margin:24px 3px 12px;font-size:13px;
+  color:#c9c5e5;letter-spacing:1px;
 }
-
-.welcome {
-  margin: auto auto 15px;
-  width: 100%;
-  max-width: 560px;
-  text-align: center;
-  animation: appear .5s ease;
+.features{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
 }
-
-.welcome-icon {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 22px;
-  display: grid;
-  place-items: center;
-  border-radius: 25px;
-  font-size: 38px;
-  background: linear-gradient(135deg, #30205a, #152d55);
-  border: 1px solid #a27cff55;
-  box-shadow: 0 0 45px #8055ff25;
+.feature{
+  min-height:100px;padding:15px;text-align:left;
+  border:1px solid #ffffff14;border-radius:18px;
+  background:linear-gradient(145deg,#17172e,#11182b);
+  color:var(--text);cursor:pointer;
+  transition:.2s;
 }
-
-.welcome h2 {
-  margin: 0;
-  font-size: clamp(25px, 6vw, 34px);
-  letter-spacing: -.8px;
+.feature:active{transform:scale(.97);border-color:var(--purple)}
+.feature .ico{font-size:23px;display:block;margin-bottom:9px}
+.feature strong{font-size:13px;display:block}
+.feature small{font-size:10px;color:var(--muted)}
+.panel{
+  margin-top:20px;padding:17px;border-radius:19px;
+  background:#111126;border:1px solid #ffffff12;
 }
-
-.welcome h2 span {
-  background: linear-gradient(90deg, #b38aff, #65bdff);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+.panel h3{font-size:13px;margin:0 0 12px}
+.panel p{font-size:12px;color:var(--muted);margin:0}
+#chat{display:flex;flex-direction:column;gap:13px;margin-top:20px}
+.msg{
+  max-width:90%;padding:13px 15px;border-radius:17px;
+  font-size:14px;line-height:1.6;white-space:pre-wrap;
+  overflow-wrap:anywhere;animation:appear .2s ease;
 }
-
-.welcome p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 12px 0 25px;
+.bot{align-self:flex-start;background:#19192f;border:1px solid #ffffff12;border-top-left-radius:5px}
+.user{align-self:flex-end;background:linear-gradient(135deg,#7546ce,#356fd0);border-top-right-radius:5px}
+.msg img{display:block;width:100%;max-width:400px;border-radius:13px;margin-top:12px}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.composer-area{
+  flex-shrink:0;padding:10px 14px 7px;
+  background:linear-gradient(transparent,#080817 25%);
 }
-
-.suggestions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  text-align: left;
+#form{
+  max-width:700px;margin:auto;display:flex;align-items:center;
+  gap:9px;padding:7px;border-radius:19px;
+  background:#17172d;border:1px solid #ffffff20;
 }
-
-.suggestion {
-  padding: 14px;
-  min-height: 75px;
-  border: 1px solid #ffffff15;
-  border-radius: 15px;
-  background: #151d30;
-  color: var(--text);
-  cursor: pointer;
-  text-align: left;
-  transition: .2s;
+#msg{
+  flex:1;min-width:0;padding:12px;border:0;outline:0;
+  background:transparent;color:white;font:inherit;font-size:14px;
 }
-
-.suggestion:hover {
-  border-color: #9874ff;
-  background: #202744;
+#msg::placeholder{color:#777792}
+#enviar{
+  width:44px;height:44px;border:0;border-radius:14px;
+  color:white;font-size:20px;cursor:pointer;
+  background:linear-gradient(135deg,#a45cff,#438dff);
 }
-
-.suggestion strong {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 13px;
-}
-
-.suggestion span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* MENSAGENS */
-
-.msg {
-  max-width: 85%;
-  padding: 14px 17px;
-  border-radius: 19px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  animation: appear .25s ease;
-  font-size: 14px;
-}
-
-.bot {
-  align-self: flex-start;
-  background: #151d30;
-  border: 1px solid #ffffff12;
-  border-top-left-radius: 5px;
-}
-
-.user {
-  align-self: flex-end;
-  background: linear-gradient(135deg, #7651d8, #426bd1);
-  border: 1px solid #a58aff55;
-  border-top-right-radius: 5px;
-  box-shadow: 0 5px 20px #4d55bd22;
-}
-
-.msg img {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  border-radius: 13px;
-  margin-top: 12px;
-}
-
-/* ÁREA DE ENVIO */
-
-.composer-area {
-  flex-shrink: 0;
-  padding: 12px 16px 8px;
-  background: linear-gradient(transparent, #090d1b 25%);
-}
-
-#form {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 750px;
-  margin: auto;
-  padding: 8px;
-  border: 1px solid #ffffff20;
-  border-radius: 20px;
-  background: #151d30;
-  box-shadow: 0 8px 35px #0005;
-  transition: border .2s;
-}
-
-#form:focus-within {
-  border-color: #9574ff;
-  box-shadow: 0 0 0 3px #9574ff18;
-}
-
-#msg {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: white;
-  font: inherit;
-  font-size: 15px;
-}
-
-#msg::placeholder {
-  color: #7f8aa3;
-}
-
-#enviar {
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a17aff, #568cff);
-  color: white;
-  font-size: 21px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-#enviar:active {
-  transform: scale(.93);
-}
-
-#enviar:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-footer {
-  padding: 9px 10px 12px;
-  text-align: center;
-  color: #68748e;
-  font-size: 10px;
-  letter-spacing: .6px;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 420px) {
-  header {
-    padding: 0 15px;
-  }
-
-  #chat {
-    padding: 22px 13px;
-  }
-
-  .suggestions {
-    gap: 8px;
-  }
-
-  .suggestion {
-    padding: 11px;
-  }
-
-  .msg {
-    max-width: 91%;
-  }
+#enviar:disabled{opacity:.5}
+footer{text-align:center;padding:9px;color:#686884;font-size:9px;letter-spacing:1px}
+@media(max-width:380px){
+  main{padding:13px 11px}
+  .hero h2{font-size:23px}
+  .feature{padding:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="brand">
     <div class="logo">✦</div>
     <div>
       <h1>TITAN AI</h1>
-      <small>SUA INTELIGÊNCIA ARTIFICIAL</small>
+      <small>INTELIGÊNCIA EM EVOLUÇÃO</small>
     </div>
   </div>
-
-  <div class="status">
-    <span class="status-dot"></span>
-    Online
-  </div>
+  <div class="status">● ONLINE</div>
 </header>
 
-<div id="chat">
+<main>
+  <div class="dashboard">
+    <section class="hero" id="welcome">
+      <div class="robot">🤖</div>
+      <span class="tag">SISTEMA TITAN ATIVO</span>
+      <h2>Olá! Eu sou a <span>TITAN.</span></h2>
+      <p>Sua inteligência artificial pessoal.<br>Pronta para transformar suas ideias em realidade.</p>
+    </section>
 
-  <div class="welcome" id="welcome">
-    <div class="welcome-icon">✦</div>
-
-    <h2>Olá, eu sou a <span>TITAN.</span></h2>
-
-    <p>
-      Sua inteligência artificial pessoal.<br>
-      O que vamos descobrir hoje?
-    </p>
-
-    <div class="suggestions">
-      <button class="suggestion" type="button"
-        data-prompt="Me ensine algo interessante hoje.">
-        <strong>✧ Aprender algo</strong>
-        <span>Descubra algo novo.</span>
+    <div class="section-title">✦ CENTRAL DE RECURSOS</div>
+    <div class="features">
+      <button class="feature" data-prompt="Vamos conversar!">
+        <span class="ico">💬</span>
+        <strong>Conversar</strong>
+        <small>Fale com a TITAN</small>
       </button>
-
-      <button class="suggestion" type="button"
-        data-prompt="Me ajude a ter ideias criativas.">
-        <strong>✧ Criatividade</strong>
-        <span>Vamos criar alguma coisa.</span>
+      <button class="feature" data-prompt="Crie uma imagem de uma cidade futurista.">
+        <span class="ico">🎨</span>
+        <strong>Criar imagens</strong>
+        <small>Transforme ideias em arte</small>
       </button>
-
-      <button class="suggestion" type="button"
-        data-prompt="Me ajude a resolver um problema.">
-        <strong>✧ Resolver problemas</strong>
-        <span>Pense comigo.</span>
+      <button class="feature" data-prompt="Me dê ideias criativas para um projeto.">
+        <span class="ico">⚡</span>
+        <strong>Criatividade</strong>
+        <small>Novas possibilidades</small>
       </button>
-
-      <button class="suggestion" type="button"
-        data-prompt="Crie uma imagem de uma paisagem futurista.">
-        <strong>✧ Criar imagem</strong>
-        <span>Transforme ideias em arte.</span>
+      <button class="feature" data-prompt="Me ensine algo interessante.">
+        <span class="ico">🧠</span>
+        <strong>Aprender</strong>
+        <small>Descubra algo novo</small>
       </button>
     </div>
-  </div>
 
-</div>
+    <div class="panel">
+      <h3>◈ NÚCLEO DE INTELIGÊNCIA</h3>
+      <p>Memória local ativa · Conversação inteligente · Geração de imagens</p>
+    </div>
+
+    <div id="chat"></div>
+  </div>
+</main>
 
 <div class="composer-area">
   <form id="form">
-    <input
-      id="msg"
-      placeholder="Converse com a TITAN..."
-      autocomplete="off"
-      required
-    >
-
+    <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off" required>
     <button id="enviar" type="submit">➤</button>
   </form>
-
-  <footer>
-    TITAN AI • INTELIGÊNCIA EM EVOLUÇÃO
-  </footer>
+  <footer>TITAN AI • SISTEMA ONLINE</footer>
 </div>
 
 <script>
-const chat = document.getElementById("chat");
-const form = document.getElementById("form");
-const input = document.getElementById("msg");
-const botao = document.getElementById("enviar");
-const welcome = document.getElementById("welcome");
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const input=document.getElementById("msg");
+const botao=document.getElementById("enviar");
+const welcome=document.getElementById("welcome");
 
-let historico = JSON.parse(localStorage.getItem("titan_historico") || "[]");
-function adicionar(classe, texto) {
-  const d = document.createElement("div");
-  d.className = "msg " + classe;
-  d.textContent = texto;
+let historico=JSON.parse(localStorage.getItem("titan_historico")||"[]");
+
+function adicionar(classe,texto){
+  const d=document.createElement("div");
+  d.className="msg "+classe;
+  d.textContent=texto;
   chat.appendChild(d);
-  chat.scrollTop = chat.scrollHeight;
+  chat.scrollTop=chat.scrollHeight;
   return d;
 }
 
-// Sugestões da tela inicial
-document.querySelectorAll(".suggestion").forEach(botaoSugestao => {
-  botaoSugestao.addEventListener("click", () => {
-    input.value = botaoSugestao.dataset.prompt;
+document.querySelectorAll(".feature").forEach(b=>{
+  b.addEventListener("click",()=>{
+    input.value=b.dataset.prompt;
     form.requestSubmit();
   });
 });
 
-form.addEventListener("submit", async (e) => {
+form.addEventListener("submit",async e=>{
   e.preventDefault();
+  const mensagem=input.value.trim();
+  if(!mensagem||botao.disabled)return;
 
-  const mensagem = input.value.trim();
-  if (!mensagem || botao.disabled) return;
+  if(welcome)welcome.remove();
+  input.value="";
+  botao.disabled=true;
+  adicionar("user",mensagem);
 
-  if (welcome) {
-    welcome.remove();
-  }
-
-  input.value = "";
-  botao.disabled = true;
-
-  adicionar("user", mensagem);
-
-  // Reconhecimento de pedidos de imagem
-  const querImagem =
-    /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem) &&
+  const querImagem=
+    /(imagem|foto|desenho|ilustração|ilustracao|arte)/i.test(mensagem)&&
     /(cria|crie|criar|gera|gere|gerar|faz|faça|faca|desenha|desenhe|quero|produza|produzir)/i.test(mensagem);
 
-  if (querImagem) {
-    const aguarde = adicionar("bot", "🎨 Criando sua imagem...");
-
-    try {
-      const resposta = await fetch("/api/generate-image", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ prompt: mensagem })
+  if(querImagem){
+    const aguarde=adicionar("bot","🎨 Criando sua imagem...");
+    try{
+      const resposta=await fetch("/api/generate-image",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({prompt:mensagem})
       });
+      const data=await resposta.json();
+      if(!resposta.ok)throw new Error(data.error||"Falha na geração.");
+      if(!data.imagem)throw new Error("Imagem não recebida.");
 
-      const data = await resposta.json();
-
-      if (!resposta.ok) {
-        throw new Error(data.error || "Falha na geração.");
-      }
-
-      if (!data.imagem) {
-        throw new Error("O gerador não retornou uma imagem.");
-      }
-
-      aguarde.textContent = "✨ Imagem criada!";
-
-      const img = document.createElement("img");
-      img.src = data.imagem;
-      img.alt = mensagem;
-
+      aguarde.textContent="✨ Imagem criada!";
+      const img=document.createElement("img");
+      img.src=data.imagem;
+      img.alt=mensagem;
       aguarde.appendChild(img);
-      chat.scrollTop = chat.scrollHeight;
-
-    } catch (erro) {
-      aguarde.textContent =
-        "Não consegui criar a imagem: " + erro.message;
+    }catch(erro){
+      aguarde.textContent="Não consegui criar a imagem: "+erro.message;
     }
-
-    botao.disabled = false;
+    botao.disabled=false;
     input.focus();
     return;
   }
 
-  // Conversa normal com Groq
-  historico.push({
-    role: "user",
-    content: mensagem
-  });
-  localStorage.setItem("titan_historico", JSON.stringify(historico));
+  historico.push({role:"user",content:mensagem});
+  localStorage.setItem("titan_historico",JSON.stringify(historico));
+  const aguarde=adicionar("bot","TITAN está pensando...");
 
-  const aguarde = adicionar("bot", "TITAN está pensando...");
-
-  try {
-    const r = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ mensagens: historico })
+  try{
+    const r=await fetch("/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({mensagens:historico})
     });
+    const data=await r.json();
+    if(!r.ok)throw new Error(data.texto||"Erro na conexão.");
 
-    const data = await r.json();
-
-    if (!r.ok) {
-      throw new Error(data.texto || "Erro na conexão.");
-    }
-
-    aguarde.textContent = data.texto;
-
-    historico.push({
-  role: "assistant",
-  content: data.texto
-});
-
-localStorage.setItem("titan_historico", JSON.stringify(historico));
-
-  } catch (err) {
-    aguarde.textContent =
-      "Não consegui responder: " + err.message;
-
+    aguarde.textContent=data.texto;
+    historico.push({role:"assistant",content:data.texto});
+    localStorage.setItem("titan_historico",JSON.stringify(historico));
+  }catch(err){
+    aguarde.textContent="Não consegui responder: "+err.message;
     historico.pop();
+    localStorage.setItem("titan_historico",JSON.stringify(historico));
   }
 
-  botao.disabled = false;
+  botao.disabled=false;
   input.focus();
 });
-</script>
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>{
     navigator.serviceWorker.register("/service-worker.js");
   });
 }
 </script>
-
 </body>
 </html>

@@ -412,8 +412,7 @@ const input = document.getElementById("msg");
 const botao = document.getElementById("enviar");
 const welcome = document.getElementById("welcome");
 
-const historico = [];
-
+let historico = JSON.parse(localStorage.getItem("titan_historico") || "[]");
 function adicionar(classe, texto) {
   const d = document.createElement("div");
   d.className = "msg " + classe;

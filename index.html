@@ -1,5 +1,3 @@
-TITAN AI — index.html completo
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -158,6 +156,7 @@ const input=$("userInput");
 let history=[];
 let recognition=null;
 let voiceActive=false;
+let speakNextAnswer=false;
 
 try{
 const saved=JSON.parse(localStorage.getItem("titan_history")||"[]");
@@ -192,12 +191,63 @@ messages.scrollTop=messages.scrollHeight;
 return bubble;
 }
 
+/* VOZ DA TITAN - LEITURA EM PORTUGUÊS */
 function speakText(text){
-if(!("speechSynthesis" in window)){alert("Leitura de voz indisponível.");return;}
-speechSynthesis.cancel();
-const utterance=new SpeechSynthesisUtterance(text);
+if(!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)){
+alert("Este navegador não oferece suporte à leitura por voz. Abra a TITAN no Google Chrome.");
+return;
+}
+
+const synth=window.speechSynthesis;
+synth.cancel();
+
+const utterance=new SpeechSynthesisUtterance(String(text));
 utterance.lang="pt-BR";
-speechSynthesis.speak(utterance);
+utterance.rate=1;
+utterance.pitch=1;
+utterance.volume=1;
+
+function selectVoice(){
+const voices=synth.getVoices();
+const portuguese=voices.find(v=>v.lang.toLowerCase()==="pt-br")
+||voices.find(v=>v.lang.toLowerCase().startsWith("pt"));
+
+if(portuguese)utterance.voice=portuguese;
+}
+
+selectVoice();
+
+utterance.onerror=event=>{
+console.error("Erro na voz:",event.error);
+const status=$("voiceStatus");
+if(status)status.textContent="Não consegui reproduzir o áudio. Tente novamente.";
+};
+
+utterance.onstart=()=>{
+const status=$("voiceStatus");
+if(status)status.textContent="TITAN está falando...";
+};
+
+utterance.onend=()=>{
+const status=$("voiceStatus");
+if(status)status.textContent="Pode falar comigo novamente.";
+};
+
+if(synth.onvoiceschanged!==undefined){
+synth.onvoiceschanged=selectVoice;
+}
+
+synth.resume();
+
+/* Pequeno intervalo para o Android preparar o sintetizador */
+setTimeout(()=>{
+try{
+synth.speak(utterance);
+}catch(error){
+console.error("Falha ao iniciar a voz:",error);
+alert("Não foi possível iniciar a voz. Tente novamente.");
+}
+},150);
 }
 
 function addActions(container,text){
@@ -210,58 +260,130 @@ bar.innerHTML=`
 <button title="Ouvir" data-action="speak"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
 <button title="Compartilhar" data-action="share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button>
 <button title="Mais opções" data-action="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>`;
+
 bar.addEventListener("click",async e=>{
-const b=e.target.closest("button");if(!b)return;
+const b=e.target.closest("button");
+if(!b)return;
 const action=b.dataset.action;
-if(action==="copy"){try{await navigator.clipboard.writeText(text);b.style.color="#e8caff";}catch(e){alert("Não foi possível copiar.");}}
-if(action==="like"||action==="dislike"){bar.querySelectorAll('[data-action="like"],[data-action="dislike"]').forEach(x=>x.classList.remove("active"));b.classList.add("active");}
+
+if(action==="copy"){
+try{await navigator.clipboard.writeText(text);b.style.color="#e8caff";}
+catch(e){alert("Não foi possível copiar.");}
+}
+
+if(action==="like"||action==="dislike"){
+bar.querySelectorAll('[data-action="like"],[data-action="dislike"]').forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+}
+
 if(action==="speak")speakText(text);
-if(action==="share"){try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert("Texto copiado.");}}catch(e){if(e.name!=="AbortError")alert("Falha ao compartilhar.");}}
-if(action==="more"){const choice=prompt("1 - Copiar\n2 - Ouvir");if(choice==="1"){try{await navigator.clipboard.writeText(text);}catch(e){alert("Falha ao copiar.");}}if(choice==="2")speakText(text);}
+
+if(action==="share"){
+try{
+if(navigator.share)await navigator.share({text});
+else{await navigator.clipboard.writeText(text);alert("Texto copiado.");}
+}catch(e){if(e.name!=="AbortError")alert("Falha ao compartilhar.");}
+}
+
+if(action==="more"){
+const choice=prompt("1 - Copiar\n2 - Ouvir");
+if(choice==="1"){
+try{await navigator.clipboard.writeText(text);}
+catch(e){alert("Falha ao copiar.");}
+}
+if(choice==="2")speakText(text);
+}
 });
+
 container.appendChild(bar);
 }
 
 async function sendMessage(){
-const text=input.value.trim();if(!text)return;
+const text=input.value.trim();
+if(!text)return;
+
 input.value="";
 addMessage(text,"user");
 history.push({role:"user",content:text});
 saveHistory();
+
 const typing=document.createElement("div");
-typing.className="typing";typing.textContent="TITAN está pensando...";
+typing.className="typing";
+typing.textContent="TITAN está pensando...";
 messages.appendChild(typing);
 messages.scrollTop=messages.scrollHeight;
+
 try{
-const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensagens:history.slice(-20)})});
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({mensagens:history.slice(-20)})
+});
+
 const data=await response.json();
 if(!response.ok)throw new Error(data.error||data.message||"Erro na API.");
+
 const answer=data.texto||data.resposta||data.message||data.answer||data.choices?.[0]?.message?.content;
 if(!answer)throw new Error("A API não retornou uma resposta.");
-history.push({role:"assistant",content:answer});saveHistory();
-typing.remove();addMessage(answer,"assistant");
-}catch(e){typing.remove();addMessage("Não consegui responder: "+e.message,"assistant");}
+
+history.push({role:"assistant",content:answer});
+saveHistory();
+
+typing.remove();
+addMessage(answer,"assistant");
+
+/* Se a conversa começou pelo microfone, a TITAN fala a resposta */
+if(speakNextAnswer){
+speakNextAnswer=false;
+speakText(answer);
 }
 
-function chooseImage(){$("fileInput").click();}
+}catch(e){
+typing.remove();
+addMessage("Não consegui responder: "+e.message,"assistant");
+speakNextAnswer=false;
+}
+}
+
+function chooseImage(){
+$("fileInput").click();
+}
+
 $("fileInput").addEventListener("change",e=>{
-const file=e.target.files[0];if(!file)return;
+const file=e.target.files[0];
+if(!file)return;
+
 showScreen("chat");
-const bubble=document.createElement("div");bubble.className="message user";
-const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="Imagem selecionada";img.style.maxWidth="100%";img.style.maxHeight="220px";img.style.borderRadius="12px";
-bubble.appendChild(img);messages.appendChild(bubble);
-addMessage("Imagem selecionada. A análise depende do suporte do backend.", "assistant");
+
+const bubble=document.createElement("div");
+bubble.className="message user";
+
+const img=document.createElement("img");
+img.src=URL.createObjectURL(file);
+img.alt="Imagem selecionada";
+img.style.maxWidth="100%";
+img.style.maxHeight="220px";
+img.style.borderRadius="12px";
+
+bubble.appendChild(img);
+messages.appendChild(bubble);
+
+addMessage("Imagem selecionada. A análise depende do suporte do backend.","assistant");
 e.target.value="";
 });
 
 function clearChat(){
 if(!confirm("Deseja limpar a conversa?"))return;
-history=[];localStorage.removeItem("titan_history");messages.innerHTML="";
-addMessage("Olá! Sou a TITAN. Como posso ajudar?", "assistant");
+history=[];
+localStorage.removeItem("titan_history");
+messages.innerHTML="";
+addMessage("Olá! Sou a TITAN. Como posso ajudar?","assistant");
 }
 
 function stopVoice(){
-if(recognition){try{recognition.stop();}catch(e){}}
+if(recognition){
+try{recognition.stop();}catch(e){}
+}
 voiceActive=false;
 $("orb").classList.remove("listening");
 $("voiceButton").textContent="♩";
@@ -269,35 +391,106 @@ $("voiceStatus").textContent="Toque no microfone para começar";
 }
 
 function toggleVoice(){
-if(voiceActive){stopVoice();return;}
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!Recognition){$("voiceStatus").textContent="Reconhecimento de voz não disponível neste navegador.";return;}
-recognition=new Recognition();
-recognition.lang="pt-BR";recognition.interimResults=false;recognition.maxAlternatives=1;
-recognition.onstart=()=>{voiceActive=true;$("orb").classList.add("listening");$("voiceStatus").textContent="Estou ouvindo...";$("voiceButton").textContent="■";};
-recognition.onresult=e=>{const spoken=e.results[0][0].transcript;stopVoice();openChat();input.value=spoken;sendMessage();};
-recognition.onerror=()=>{stopVoice();$("voiceStatus").textContent="Confira a permissão do microfone.";};
-recognition.onend=()=>{voiceActive=false;$("orb").classList.remove("listening");$("voiceButton").textContent="♩";};
-try{recognition.start();}catch(e){$("voiceStatus").textContent="Não foi possível iniciar o microfone.";}
+if(voiceActive){
+stopVoice();
+return;
 }
 
-function startVoice(){openVoice();setTimeout(toggleVoice,300);}
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage();}});
-$("homeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){openChat();input.value=e.target.value;e.target.value="";input.focus();}});
+if(!Recognition){
+$("voiceStatus").textContent="Reconhecimento de voz não disponível neste navegador.";
+return;
+}
+
+recognition=new Recognition();
+recognition.lang="pt-BR";
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+
+recognition.onstart=()=>{
+voiceActive=true;
+$("orb").classList.add("listening");
+$("voiceStatus").textContent="Estou ouvindo...";
+$("voiceButton").textContent="■";
+};
+
+recognition.onresult=e=>{
+const spoken=e.results[0][0].transcript;
+stopVoice();
+openChat();
+input.value=spoken;
+speakNextAnswer=true;
+sendMessage();
+};
+
+recognition.onerror=()=>{
+stopVoice();
+$("voiceStatus").textContent="Confira a permissão do microfone.";
+};
+
+recognition.onend=()=>{
+voiceActive=false;
+$("orb").classList.remove("listening");
+$("voiceButton").textContent="♩";
+};
+
+try{
+recognition.start();
+}catch(e){
+$("voiceStatus").textContent="Não foi possível iniciar o microfone.";
+}
+}
+
+function startVoice(){
+openVoice();
+setTimeout(toggleVoice,300);
+}
+
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+e.preventDefault();
+sendMessage();
+}
+});
+
+$("homeSearch").addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+openChat();
+input.value=e.target.value;
+e.target.value="";
+input.focus();
+}
+});
 
 function restoreHistory(){
 messages.innerHTML="";
-if(!history.length){addMessage("Olá! Sou a TITAN. Como posso ajudar você hoje?","assistant");return;}
-history.slice(-30).forEach(item=>{if(!item||typeof item.content!=="string")return;if(item.role==="user")addMessage(item.content,"user");if(item.role==="assistant")addMessage(item.content,"assistant");});
+if(!history.length){
+addMessage("Olá! Sou a TITAN. Como posso ajudar você hoje?","assistant");
+return;
+}
+
+history.slice(-30).forEach(item=>{
+if(!item||typeof item.content!=="string")return;
+if(item.role==="user")addMessage(item.content,"user");
+if(item.role==="assistant")addMessage(item.content,"assistant");
+});
 }
 
 restoreHistory();
 
-/* FUNÇÕES DISPONÍVEIS PARA OS BOTÕES */
 window.TITAN={
-showScreen,openChat,openVoice,creative,chooseImage,
-sendMessage,clearChat,toggleVoice,stopVoice,startVoice
+showScreen,
+openChat,
+openVoice,
+creative,
+chooseImage,
+sendMessage,
+clearChat,
+toggleVoice,
+stopVoice,
+startVoice,
+speakText
 };
 
 })();

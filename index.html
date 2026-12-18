@@ -123,11 +123,14 @@ main{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 24px}
  font-size:12px;color:#e8e7ff;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-#chat{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+
+/* RESPOSTAS FORMATADAS */
+#chat{display:flex;flex-direction:column;gap:16px;margin-top:18px}
 .msg{
- max-width:88%;padding:13px 15px;border-radius:17px;
- font-size:14px;line-height:1.55;white-space:pre-wrap;
- overflow-wrap:anywhere;animation:appear .2s ease;
+ max-width:94%;padding:15px 17px;border-radius:17px;
+ font-size:16px;line-height:1.8;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ animation:appear .2s ease;
 }
 .bot{
  align-self:flex-start;background:#11162c;
@@ -137,9 +140,35 @@ main{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 24px}
  align-self:flex-end;
  background:linear-gradient(135deg,#6424bd,#174fbb);
  border:1px solid #a46aff88;border-top-right-radius:4px;
+ font-size:15px;line-height:1.65;
 }
-.msg img{display:block;width:100%;max-width:400px;border-radius:12px;margin-top:12px}
-@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.bot p{margin:8px 0}
+.bot h1,.bot h2,.bot h3{
+ color:#65caff;line-height:1.4;margin:18px 0 9px;
+}
+.bot h1{font-size:24px}
+.bot h2{font-size:21px}
+.bot h3{font-size:18px}
+.bot strong{color:#d4a0ff;font-weight:800}
+.bot ul,.bot ol{padding-left:25px;margin:10px 0}
+.bot li{margin:7px 0}
+.bot blockquote{
+ margin:12px 0;padding:10px 14px;
+ border-left:3px solid #a52cff;
+ background:#1b1535;border-radius:5px;
+}
+.bot code{
+ background:#252044;padding:2px 5px;border-radius:5px;
+ color:#8edbff;
+}
+.msg img{
+ display:block;width:100%;max-width:400px;
+ border-radius:12px;margin-top:12px;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(7px)}
+ to{opacity:1;transform:translateY(0)}
+}
 .composer-area{
  flex-shrink:0;padding:9px 13px 5px;
  background:linear-gradient(transparent,#050510 20%);
@@ -147,15 +176,14 @@ main{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 24px}
 #form{
  max-width:760px;margin:auto;display:flex;align-items:center;
  gap:8px;padding:7px;border-radius:17px;
- border:1px solid #a343ff;
- background:#090b1b;
+ border:1px solid #a343ff;background:#090b1b;
  box-shadow:0 0 15px #812cff66,0 0 8px #168cff44;
 }
 .spark{font-size:22px;color:#a76aff;padding:0 5px}
 #msg{
  flex:1;min-width:0;padding:12px 4px;
  border:0;outline:0;background:transparent;
- color:white;font:inherit;font-size:14px;
+ color:white;font:inherit;font-size:15px;
 }
 #msg::placeholder{color:#9299c3}
 #enviar{
@@ -173,7 +201,9 @@ footer{text-align:center;color:#777b9e;font-size:9px;padding:8px}
  .orbit{width:112px;height:112px}
  .features{gap:8px}
  .feature{min-height:98px;padding:12px 9px}
- .msg{max-width:93%}
+ .msg{max-width:96%;font-size:15px}
+ .bot h1{font-size:22px}
+ .bot h2{font-size:19px}
 }
 </style>
 </head>
@@ -299,6 +329,82 @@ function adicionar(classe,texto){
  return d;
 }
 
+function formatarTexto(elemento,texto){
+ const linhas=texto.split("\n");
+ let lista=null;
+ let tipoLista=null;
+
+ linhas.forEach(linha=>{
+  const t=linha.trim();
+
+  if(!t){
+   lista=null;
+   tipoLista=null;
+   return;
+  }
+
+  const titulo=t.match(/^(#{1,3})\s+(.+)$/);
+  if(titulo){
+   lista=null;
+   const nivel=titulo[1].length;
+   const el=document.createElement("h"+nivel);
+   el.textContent=titulo[2];
+   elemento.appendChild(el);
+   return;
+  }
+
+  const item=t.match(/^[-*]\s+(.+)$/);
+  if(item){
+   if(!lista||tipoLista!=="ul"){
+    lista=document.createElement("ul");
+    elemento.appendChild(lista);
+    tipoLista="ul";
+   }
+   const li=document.createElement("li");
+   adicionarFormatacao(li,item[1]);
+   lista.appendChild(li);
+   return;
+  }
+
+  const numerado=t.match(/^\d+[.)]\s+(.+)$/);
+  if(numerado){
+   if(!lista||tipoLista!=="ol"){
+    lista=document.createElement("ol");
+    elemento.appendChild(lista);
+    tipoLista="ol";
+   }
+   const li=document.createElement("li");
+   adicionarFormatacao(li,numerado[1]);
+   lista.appendChild(li);
+   return;
+  }
+
+  lista=null;
+  tipoLista=null;
+  const p=document.createElement("p");
+  adicionarFormatacao(p,t);
+  elemento.appendChild(p);
+ });
+}
+
+function adicionarFormatacao(elemento,texto){
+ const partes=texto.split(/(\*\*.*?\*\*|`[^`]+`)/g);
+
+ partes.forEach(parte=>{
+  if(parte.startsWith("**")&&parte.endsWith("**")){
+   const strong=document.createElement("strong");
+   strong.textContent=parte.slice(2,-2);
+   elemento.appendChild(strong);
+  }else if(parte.startsWith("`")&&parte.endsWith("`")){
+   const code=document.createElement("code");
+   code.textContent=parte.slice(1,-1);
+   elemento.appendChild(code);
+  }else{
+   elemento.appendChild(document.createTextNode(parte));
+  }
+ });
+}
+
 function atualizarHistorico(){
  historyList.innerHTML="";
  const mensagens=historico.filter(m=>m.role==="user").slice(-3).reverse();
@@ -313,9 +419,12 @@ function atualizarHistorico(){
 function restaurarConversa(){
  if(historico.length===0)return;
  if(welcome)welcome.remove();
+
  historico.forEach(m=>{
   if(!m||typeof m.content!=="string")return;
-  adicionar(m.role==="user"?"user":"bot",m.content);
+  const elemento=adicionar(m.role==="user"?"user":"bot","");
+  if(m.role==="user")elemento.textContent=m.content;
+  else formatarTexto(elemento,m.content);
  });
 }
 
@@ -331,9 +440,7 @@ document.getElementById("clearHistory").addEventListener("click",()=>{
  historico=[];
  salvarHistorico();
  chat.innerHTML="";
- if(!document.getElementById("welcome")){
-  location.reload();
- }
+ location.reload();
 });
 
 restaurarConversa();
@@ -389,7 +496,10 @@ form.addEventListener("submit",async e=>{
   });
   const data=await r.json();
   if(!r.ok)throw new Error(data.texto||"Erro na conexão.");
-  aguarde.textContent=data.texto;
+
+  aguarde.textContent="";
+  formatarTexto(aguarde,data.texto);
+
   historico.push({role:"assistant",content:data.texto});
   salvarHistorico();
  }catch(err){

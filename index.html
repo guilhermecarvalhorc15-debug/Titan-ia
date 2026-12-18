@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10051f">
+<meta name="theme-color" content="#17052e">
 <title>TITAN AI</title>
 
 <style>
@@ -13,230 +13,493 @@
   box-sizing: border-box;
 }
 
+:root {
+  --purple: #a978ff;
+  --light: #e9d8ff;
+  --muted: #c4b0dc;
+  --glass: rgba(255,255,255,.10);
+  --border: rgba(255,255,255,.18);
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #090d1b;
-  color: white;
   height: 100dvh;
   overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 15%, #46206e 0%, transparent 48%),
+    linear-gradient(145deg, #19072f, #250b45 55%, #160426);
 }
 
 button, input {
   font: inherit;
 }
 
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
 .app {
   height: 100dvh;
+  max-width: 600px;
+  margin: auto;
   display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  flex: 1;
+  min-height: 0;
   flex-direction: column;
 }
 
-header {
-  height: 65px;
-  padding: 0 18px;
+.screen.active {
+  display: flex;
+}
+
+/* CABEÇALHO */
+
+.header {
+  height: 72px;
+  flex-shrink: 0;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #140b25;
-  border-bottom: 1px solid #302044;
 }
 
 .logo {
   font-size: 21px;
-  font-weight: bold;
-  color: #b58aff;
+  font-weight: 800;
   letter-spacing: 1px;
+  color: #e5caff;
 }
 
-.status {
+.online {
   font-size: 12px;
-  color: #8be6a4;
+  color: #a7f4c2;
 }
 
-main {
+.round-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  box-shadow: inset 0 1px 10px rgba(255,255,255,.08);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+/* INÍCIO */
+
+.home-content {
   flex: 1;
   overflow-y: auto;
-  padding: 18px;
+  padding: 18px 20px 25px;
+}
+
+.greeting {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.home-title {
+  font-size: clamp(28px, 8vw, 37px);
+  line-height: 1.17;
+  margin: 8px 0 20px;
+  letter-spacing: -.8px;
+}
+
+.search-box {
+  height: 54px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  box-shadow: inset 0 1px 12px rgba(255,255,255,.07);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  color: white;
+  background: transparent;
+}
+
+.search-box input::placeholder {
+  color: #d0bfe1;
+}
+
+.search-box button {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tool-card {
+  min-height: 135px;
+  border-radius: 23px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.055));
+  box-shadow: inset 0 1px 15px rgba(255,255,255,.07);
+  text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  justify-content: space-between;
 }
 
-.welcome {
-  margin: auto;
-  text-align: center;
-  max-width: 500px;
+.tool-card:first-child {
+  min-height: 205px;
 }
 
-.welcome h1 {
-  font-size: 32px;
-  color: #b58aff;
-}
-
-.welcome p {
-  color: #aaa1b9;
-}
-
-.quick-actions {
+.tool-card .tool-icon {
+  width: 38px;
+  height: 38px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  border: 1px solid var(--border);
+  font-size: 17px;
+}
+
+.tool-card strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tool-card small {
+  color: #d0bfdf;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 5px;
+}
+
+.start-button {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: rgba(255,255,255,.18);
+  padding: 9px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 12px;
+  font-size: 16px;
+}
+
+.section-heading small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.recent-item {
+  width: 100%;
+  min-height: 57px;
+  padding: 10px 14px;
+  margin-bottom: 9px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: linear-gradient(100deg, rgba(255,255,255,.16), rgba(255,255,255,.055));
+  display: flex;
+  align-items: center;
   gap: 12px;
-  margin-top: 28px;
+  text-align: left;
 }
 
-.quick-actions button {
-  background: #19132a;
-  border: 1px solid #49316b;
-  border-radius: 15px;
-  padding: 20px 10px;
-  color: white;
-  cursor: pointer;
+.recent-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  display: grid;
+  place-items: center;
 }
 
-.quick-actions button:active {
-  background: #302047;
+/* CHAT */
+
+.chat-header {
+  height: 68px;
+  padding: 0 17px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  text-align: center;
+}
+
+.chat-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
 }
 
 .message {
-  max-width: 88%;
-  line-height: 1.6;
-  white-space: pre-wrap;
+  max-width: 90%;
+  padding: 15px;
+  line-height: 1.55;
+  font-size: 14px;
   overflow-wrap: anywhere;
-}
-
-.message.user {
-  align-self: flex-end;
-  background: #5426a0;
-  padding: 12px 16px;
-  border-radius: 18px 18px 4px 18px;
+  white-space: pre-wrap;
 }
 
 .message.assistant {
   align-self: flex-start;
-  width: 100%;
-  max-width: 100%;
-  padding: 4px 2px;
+  border-radius: 22px 22px 22px 5px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.075));
+  box-shadow: inset 0 1px 12px rgba(255,255,255,.06);
 }
 
-.message-content {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.message.user {
+  align-self: flex-end;
+  border-radius: 22px 22px 5px 22px;
+  background: linear-gradient(135deg, #7950ad, #56317f);
 }
 
-/* BARRA DE AÇÕES — ÍCONES PEQUENOS */
 .message-actions {
   display: flex;
   align-items: center;
-  gap: 17px;
-  margin-top: 10px;
-  color: #929292;
+  gap: 13px;
+  margin-top: 12px;
+  padding-left: 2px;
 }
 
 .message-actions button {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
+  padding: 2px;
   border: 0;
   background: transparent;
-  color: inherit;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  color: #b9a7ca;
+  display: grid;
+  place-items: center;
 }
 
 .message-actions svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .message-actions button.active {
-  color: #b58aff;
+  color: #e3bdff;
 }
 
-.message-actions button:disabled {
-  opacity: .5;
+.chat-composer {
+  padding: 10px 14px 17px;
+  flex-shrink: 0;
 }
 
-.composer {
-  padding: 12px;
-  background: #100b1c;
-  border-top: 1px solid #302044;
-}
-
-.input-area {
+.chat-input {
+  min-height: 51px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: rgba(20,5,40,.55);
   display: flex;
   align-items: center;
-  gap: 9px;
-  background: #211832;
-  border: 1px solid #49316b;
-  border-radius: 25px;
-  padding: 7px 10px;
+  padding: 5px 9px;
+  gap: 7px;
 }
 
-.input-area input {
-  flex: 1;
+.chat-input input {
   min-width: 0;
+  flex: 1;
+  color: white;
   background: transparent;
   border: none;
   outline: none;
-  color: white;
-  padding: 10px 4px;
+  padding: 9px 2px;
+  font-size: 13px;
 }
 
-.input-area button {
-  border: none;
+.chat-input input::placeholder {
+  color: #c9b7dc;
+}
+
+.chat-input button {
+  border: 0;
   background: transparent;
-  color: #c4a3ff;
-  font-size: 21px;
-  cursor: pointer;
-  padding: 5px;
+  color: #e2d1f4;
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
 }
 
-.send {
-  background: #7b2cff !important;
-  color: white !important;
-  width: 39px;
-  height: 39px;
-  border-radius: 50%;
+.send-button {
+  width: 43px !important;
+  height: 43px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,.19) !important;
+  border: 1px solid var(--border) !important;
 }
 
-.notice {
-  color: #a99db8;
+/* VOZ */
+
+.voice-screen {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(124,40,190,.3), transparent 33%);
+}
+
+.voice-header {
+  height: 75px;
+  padding: 0 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voice-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  font-size: 11px;
-  padding-top: 8px;
+  padding: 20px;
+}
+
+.orb {
+  width: 185px;
+  height: 185px;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 30%, #fff 0%, #f8b9ff 16%, #d878fa 35%, #64d9ff 57%, #bd83ff 76%, #54267e 100%);
+  box-shadow:
+    0 0 12px #f5b9ff,
+    0 0 35px rgba(206,100,255,.75),
+    0 0 75px rgba(123,44,255,.35),
+    inset -12px -15px 25px rgba(63,20,112,.4),
+    inset 9px 9px 22px rgba(255,255,255,.85);
+  border: 5px solid rgba(255,255,255,.35);
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -17px;
+  border: 2px solid rgba(204,140,255,.35);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.orb.listening {
+  animation: orbPulse .8s ease-in-out infinite;
+  box-shadow: 0 0 25px #e6a5ff, 0 0 90px #9b48ff;
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+.voice-description {
+  max-width: 340px;
+  color: #e0d0ef;
+  font-size: 19px;
+  line-height: 1.5;
+  margin-top: 65px;
+}
+
+.voice-status {
+  color: #cbb2e5;
+  font-size: 13px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+.voice-controls {
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  padding-bottom: 12px;
+}
+
+.voice-control {
+  width: 59px;
+  height: 59px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.13);
+  font-size: 22px;
+}
+
+.voice-control.main {
+  width: 78px;
+  height: 78px;
+  font-size: 28px;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.07), inset 0 0 15px rgba(255,255,255,.15);
+}
+
+/* GERAL */
+
+.typing {
+  color: #d4b3ff;
+  font-size: 13px;
+  padding: 5px;
 }
 
 #fileInput {
   display: none;
 }
 
-.typing {
-  color: #b58aff;
-  padding: 8px 0;
-}
+@media (max-width: 380px) {
+  .home-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 
-@media (max-width: 420px) {
   .message-actions {
-    gap: 15px;
+    gap: 10px;
   }
 
-  .message-actions button {
-    width: 21px;
-    height: 21px;
-  }
-
-  .message-actions svg {
-    width: 17px;
-    height: 17px;
+  .orb {
+    width: 160px;
+    height: 160px;
   }
 }
 </style>
@@ -245,83 +508,197 @@ main {
 <body>
 <div class="app">
 
-<header>
-  <div class="logo">✦ TITAN AI</div>
-  <div class="status">● Online</div>
-</header>
+<!-- INÍCIO -->
+<section class="screen active" id="home">
+  <header class="header">
+    <div class="logo">✦ TITAN AI</div>
+    <div class="online">● Online</div>
+  </header>
 
-<main id="messages">
-  <section class="welcome" id="welcome">
-    <h1>Olá, eu sou a TITAN.</h1>
-    <p>Sua inteligência artificial. O que vamos fazer hoje?</p>
+  <div class="home-content">
+    <div class="greeting">Bem-vindo à TITAN</div>
+    <h1 class="home-title">Desbloqueie o poder da Inteligência Artificial</h1>
 
-    <div class="quick-actions">
-      <button onclick="focusChat()">💬 Chat Assistant</button>
-      <button onclick="document.getElementById('fileInput').click()">🖼️ Enviar imagem</button>
-      <button onclick="startVoice()">🎙️ Conversar por voz</button>
-      <button onclick="creativePrompt()">✨ Criatividade</button>
+    <div class="search-box">
+      <span>⌕</span>
+      <input id="homeSearch" placeholder="Peça para eu escrever...">
+      <button onclick="startVoice()">♩</button>
     </div>
-  </section>
-</main>
 
-<div class="composer">
-  <div class="input-area">
-    <button onclick="document.getElementById('fileInput').click()" title="Imagem">＋</button>
-    <input id="userInput" type="text" placeholder="Converse com a TITAN..." autocomplete="off">
-    <button onclick="startVoice()" title="Voz">🎙️</button>
-    <button class="send" onclick="sendMessage()" title="Enviar">➤</button>
+    <div class="cards">
+      <button class="tool-card" onclick="openChat()">
+        <span class="tool-icon">✧</span>
+        <strong>Chat Assistant</strong>
+        <small>Converse, tire dúvidas, resolva problemas e crie ideias com IA.</small>
+        <span class="start-button">Começar agora</span>
+      </button>
+
+      <button class="tool-card" onclick="chooseImage()">
+        <span class="tool-icon">▧</span>
+        <strong>Image Generate</strong>
+        <small>Selecione uma imagem para enviar.</small>
+      </button>
+
+      <button class="tool-card" onclick="openVoice()">
+        <span class="tool-icon">♩</span>
+        <strong>Voice Generate</strong>
+        <small>Converse com a TITAN por voz.</small>
+      </button>
+
+      <button class="tool-card" onclick="openChatWithPrompt('Ajude-me a criar algo original e interessante.')">
+        <span class="tool-icon">✦</span>
+        <strong>Creative AI</strong>
+        <small>Transforme suas ideias em projetos.</small>
+      </button>
+    </div>
+
+    <div class="section-heading">
+      <strong>Ferramentas recentes</strong>
+      <small>Ver todas</small>
+    </div>
+
+    <button class="recent-item" onclick="openChat()">
+      <span class="recent-icon">▢</span>
+      <span>Chat Assistant</span>
+      <span style="margin-left:auto">···</span>
+    </button>
+
+    <button class="recent-item" onclick="chooseImage()">
+      <span class="recent-icon">▧</span>
+      <span>Image Generator</span>
+      <span style="margin-left:auto">···</span>
+    </button>
+
+    <button class="recent-item" onclick="openVoice()">
+      <span class="recent-icon">♩</span>
+      <span>Voice Assistant</span>
+      <span style="margin-left:auto">···</span>
+    </button>
   </div>
-  <input id="fileInput" type="file" accept="image/*">
-  <div class="notice">TITAN AI pode cometer erros. Confira informações importantes.</div>
-</div>
+</section>
+
+<!-- CHAT -->
+<section class="screen" id="chat">
+  <div class="chat-header">
+    <button class="round-button" onclick="showScreen('home')">←</button>
+    <div class="chat-title">TITAN AI</div>
+    <button class="round-button" onclick="clearChat()">⋮</button>
+  </div>
+
+  <div class="chat-messages" id="messages">
+    <div class="message assistant">
+      <div class="message-content">Olá! Sou a TITAN. Como posso ajudar você hoje?</div>
+    </div>
+  </div>
+
+  <div class="chat-composer">
+    <div class="chat-input">
+      <button onclick="chooseImage()" title="Imagem">♧</button>
+      <input id="userInput" placeholder="Pergunte alguma coisa..." autocomplete="off">
+      <button onclick="startVoice()" title="Voz">♩</button>
+      <button class="send-button" onclick="sendMessage()" title="Enviar">➤</button>
+    </div>
+  </div>
+</section>
+
+<!-- VOZ -->
+<section class="screen voice-screen" id="voice">
+  <div class="voice-header">
+    <button class="round-button" onclick="showScreen('home')">←</button>
+    <button class="round-button" onclick="showScreen('chat')">⋮</button>
+  </div>
+
+  <div class="voice-center">
+    <div class="orb" id="orb"></div>
+    <div class="voice-description">
+      Peça para escrever, criar ou conversar. Transforme suas ideias em soluções.
+    </div>
+    <div class="voice-status" id="voiceStatus">Toque no microfone para começar</div>
+  </div>
+
+  <div class="voice-controls">
+    <button class="voice-control" onclick="showScreen('chat')">☷</button>
+    <button class="voice-control main" id="voiceButton" onclick="toggleVoice()">♩</button>
+    <button class="voice-control" onclick="stopVoice()">×</button>
+  </div>
+</section>
+
+<input type="file" id="fileInput" accept="image/*">
 
 </div>
 
 <script>
 const messages = document.getElementById("messages");
 const input = document.getElementById("userInput");
-const welcome = document.getElementById("welcome");
+const fileInput = document.getElementById("fileInput");
 
 let history = [];
+let recognition = null;
+let voiceActive = false;
 
 try {
-  history = JSON.parse(localStorage.getItem("titan_history") || "[]");
-  if (!Array.isArray(history)) history = [];
+  const saved = JSON.parse(localStorage.getItem("titan_history") || "[]");
+  if (Array.isArray(saved)) history = saved;
 } catch {
   history = [];
 }
 
-function focusChat() {
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+
+  if (id === "chat") {
+    setTimeout(() => input.focus(), 100);
+  }
+}
+
+function openChat() {
+  showScreen("chat");
+}
+
+function openChatWithPrompt(text) {
+  showScreen("chat");
+  input.value = text;
   input.focus();
+}
+
+function openVoice() {
+  showScreen("voice");
+}
+
+function clearChat() {
+  if (!confirm("Deseja limpar a conversa?")) return;
+  history = [];
+  localStorage.removeItem("titan_history");
+  messages.innerHTML = "";
+  addMessage("Olá! Sou a TITAN. Como posso ajudar você hoje?", "assistant");
 }
 
 function saveHistory() {
   try {
     localStorage.setItem("titan_history", JSON.stringify(history.slice(-30)));
   } catch (error) {
-    console.warn("Não foi possível salvar o histórico.", error);
+    console.warn(error);
   }
 }
 
 function addMessage(text, type) {
-  welcome.style.display = "none";
-
   const bubble = document.createElement("div");
   bubble.className = "message " + type;
 
   const content = document.createElement("div");
   content.className = "message-content";
   content.textContent = text;
-
   bubble.appendChild(content);
 
-  if (type === "assistant") {
-    addActions(bubble, text);
-  }
+  if (type === "assistant") addActions(bubble, text);
 
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
-
   return bubble;
 }
 
@@ -330,54 +707,27 @@ function addActions(container, text) {
   bar.className = "message-actions";
 
   bar.innerHTML = `
-    <button title="Copiar" aria-label="Copiar" data-action="copy">
-      <svg viewBox="0 0 24 24">
-        <rect x="8" y="3" width="13" height="13" rx="2"/>
-        <rect x="3" y="8" width="13" height="13" rx="2"/>
-      </svg>
+    <button title="Copiar" data-action="copy">
+      <svg viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="13" rx="2"/><rect x="3" y="8" width="13" height="13" rx="2"/></svg>
     </button>
-
-    <button title="Gostei" aria-label="Gostei" data-action="like">
-      <svg viewBox="0 0 24 24">
-        <path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3z"/>
-        <path d="M7 10l5-8a3 3 0 0 1 2 3l-1 5h6a2 2 0 0 1 2 2l-2 7a3 3 0 0 1-3 2H7"/>
-      </svg>
+    <button title="Gostei" data-action="like">
+      <svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3z"/><path d="M7 10l5-8a3 3 0 0 1 2 3l-1 5h6a2 2 0 0 1 2 2l-2 7a3 3 0 0 1-3 2H7"/></svg>
     </button>
-
-    <button title="Não gostei" aria-label="Não gostei" data-action="dislike">
-      <svg viewBox="0 0 24 24">
-        <path d="M7 14V3H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3z"/>
-        <path d="M7 14l5 8a3 3 0 0 0 2-3l-1-5h6a2 2 0 0 0 2-2l-2-7a3 3 0 0 0-3-2H7"/>
-      </svg>
+    <button title="Não gostei" data-action="dislike">
+      <svg viewBox="0 0 24 24"><path d="M7 14V3H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3z"/><path d="M7 14l5 8a3 3 0 0 0 2-3l-1-5h6a2 2 0 0 0 2-2l-2-7a3 3 0 0 0-3-2H7"/></svg>
     </button>
-
-    <button title="Ouvir" aria-label="Ouvir" data-action="speak">
-      <svg viewBox="0 0 24 24">
-        <path d="M11 5L6 9H2v6h4l5 4z"/>
-        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-        <path d="M19 5a10 10 0 0 1 0 14"/>
-      </svg>
+    <button title="Ouvir" data-action="speak">
+      <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
     </button>
-
-    <button title="Compartilhar" aria-label="Compartilhar" data-action="share">
-      <svg viewBox="0 0 24 24">
-        <circle cx="18" cy="5" r="3"/>
-        <circle cx="6" cy="12" r="3"/>
-        <circle cx="18" cy="19" r="3"/>
-        <path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/>
-      </svg>
+    <button title="Compartilhar" data-action="share">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
     </button>
-
-    <button title="Mais opções" aria-label="Mais opções" data-action="more">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="5" r="1" fill="currentColor"/>
-        <circle cx="12" cy="12" r="1" fill="currentColor"/>
-        <circle cx="12" cy="19" r="1" fill="currentColor"/>
-      </svg>
+    <button title="Mais opções" data-action="more">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
     </button>
   `;
 
-  bar.addEventListener("click", async (event) => {
+  bar.addEventListener("click", async event => {
     const button = event.target.closest("button");
     if (!button) return;
 
@@ -386,63 +736,58 @@ function addActions(container, text) {
     if (action === "copy") {
       try {
         await navigator.clipboard.writeText(text);
-        button.title = "Copiado!";
+        button.style.color = "#e8caff";
       } catch {
-        alert("Não foi possível copiar neste navegador.");
+        alert("Não foi possível copiar.");
       }
     }
 
     if (action === "like" || action === "dislike") {
-      bar.querySelectorAll('[data-action="like"], [data-action="dislike"]')
+      bar.querySelectorAll("[data-action=like], [data-action=dislike]")
         .forEach(item => item.classList.remove("active"));
       button.classList.add("active");
     }
 
-    if (action === "speak") {
-      if (!("speechSynthesis" in window)) {
-        alert("Leitura de voz não disponível neste navegador.");
-        return;
-      }
-
-      speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "pt-BR";
-      speechSynthesis.speak(utterance);
-    }
+    if (action === "speak") speakText(text);
 
     if (action === "share") {
       try {
-        if (navigator.share) {
-          await navigator.share({ text });
-        } else {
+        if (navigator.share) await navigator.share({text});
+        else {
           await navigator.clipboard.writeText(text);
           alert("Texto copiado para compartilhar.");
         }
       } catch (error) {
-        if (error.name !== "AbortError") {
-          alert("Não foi possível compartilhar.");
-        }
+        if (error.name !== "AbortError") alert("Não foi possível compartilhar.");
       }
     }
 
     if (action === "more") {
-      const choice = prompt("Digite 1 para copiar a resposta ou 2 para ouvir novamente.");
+      const choice = prompt("1 - Copiar resposta\n2 - Ouvir resposta");
       if (choice === "1") {
         try {
           await navigator.clipboard.writeText(text);
         } catch {
           alert("Não foi possível copiar.");
         }
-      } else if (choice === "2") {
-        speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "pt-BR";
-        speechSynthesis.speak(utterance);
       }
+      if (choice === "2") speakText(text);
     }
   });
 
   container.appendChild(bar);
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Leitura de voz não disponível.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "pt-BR";
+  speechSynthesis.speak(utterance);
 }
 
 async function sendMessage() {
@@ -451,8 +796,8 @@ async function sendMessage() {
 
   input.value = "";
   addMessage(text, "user");
-
-  history.push({ role: "user", content: text });
+  history.push({role: "user", content: text});
+  saveHistory();
 
   const typing = document.createElement("div");
   typing.className = "typing";
@@ -463,10 +808,8 @@ async function sendMessage() {
   try {
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        mensagens: history.slice(-20)
-      })
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({mensagens: history.slice(-20)})
     });
 
     const data = await response.json();
@@ -475,18 +818,12 @@ async function sendMessage() {
       throw new Error(data.error || data.message || "Erro na API.");
     }
 
-    const answer =
-      data.texto ||
-      data.resposta ||
-      data.message ||
-      data.answer ||
-      data.choices?.[0]?.message?.content;
+    const answer = data.texto || data.resposta || data.message ||
+      data.answer || data.choices?.[0]?.message?.content;
 
-    if (!answer) {
-      throw new Error("A API não retornou uma resposta.");
-    }
+    if (!answer) throw new Error("A API não retornou uma resposta.");
 
-    history.push({ role: "assistant", content: answer });
+    history.push({role: "assistant", content: answer});
     saveHistory();
 
     typing.remove();
@@ -498,70 +835,53 @@ async function sendMessage() {
   }
 }
 
-input.addEventListener("keydown", (event) => {
+input.addEventListener("keydown", event => {
   if (event.key === "Enter") {
     event.preventDefault();
     sendMessage();
   }
 });
 
-function creativePrompt() {
-  input.value = "Me ajude a criar algo incrível.";
-  input.focus();
-}
-
-function startVoice() {
-  const Recognition = window.SpeechRecognition ||
-                      window.webkitSpeechRecognition;
-
-  if (!Recognition) {
-    alert("Reconhecimento de voz não está disponível neste navegador.");
-    return;
+document.getElementById("homeSearch").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    openChatWithPrompt(event.target.value);
+    event.target.value = "";
   }
+});
 
-  const recognition = new Recognition();
-  recognition.lang = "pt-BR";
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onresult = (event) => {
-    input.value = event.results[0][0].transcript;
-    sendMessage();
-  };
-
-  recognition.onerror = () => {
-    alert("Não foi possível usar o microfone. Confira a permissão do navegador.");
-  };
-
-  recognition.start();
+function chooseImage() {
+  fileInput.click();
 }
 
-document.getElementById("fileInput").addEventListener("change", (event) => {
+fileInput.addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
 
-  addMessage("Imagem selecionada: " + file.name +
-    ". O envio de imagens precisa de suporte no endpoint da API.", "user");
+  showScreen("chat");
 
-  event.target.value = "";
-});
+  const url = URL.createObjectURL(file);
+  const bubble = document.createElement("div");
+  bubble.className = "message user";
 
-function restoreHistory() {
-  if (!history.length) return;
+  const image = document.createElement("img");
+  image.src = url;
+  image.alt = "Imagem selecionada";
+  image.style.maxWidth = "100%";
+  image.style.maxHeight = "220px";
+  image.style.borderRadius = "12px";
 
-  welcome.style.display = "none";
+  bubble.appendChild(image);
+  messages.appendChild(bubble);
 
-  history.slice(-30).forEach(item => {
-    if (!item || typeof item.content !== "string") return;
-    if (item.role === "user") {
-      addMessage(item.content, "user");
-    } else if (item.role === "assistant") {
-      addMessage(item.content, "assistant");
-    }
-  });
+  const note = document.createElement("div");
+  note.className = "message assistant";
+  note.textContent = "A imagem foi selecionada. Para a TITAN analisar imagens, a API também precisa receber e processar imagens.";
+  messages.appendChild(note);
+
+  messages.scrollTop = messages.scrollHeight;
+  fileInput.value = "";
 }
 
-restoreHistory();
-</script>
-</body>
-</html>
+/* VOZ */
+
+functio

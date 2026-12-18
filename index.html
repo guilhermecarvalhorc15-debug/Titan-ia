@@ -12,19 +12,12 @@
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#080817;
- --panel:#111126;
- --panel2:#17172f;
- --purple:#a855f7;
- --blue:#528bff;
- --text:#f6f4ff;
- --muted:#9999b8;
- --border:#ffffff12;
+ --bg:#080817;--panel:#121229;--purple:#a855f7;
+ --blue:#528bff;--text:#f6f4ff;--muted:#9999b8;
 }
 body{
- margin:0;height:100dvh;overflow:hidden;
- display:flex;flex-direction:column;
- color:var(--text);
+ margin:0;height:100dvh;overflow:hidden;display:flex;
+ flex-direction:column;color:var(--text);
  font-family:Inter,Arial,system-ui,sans-serif;
  background:
  radial-gradient(ellipse at 10% 0%,#5722a52b,transparent 40%),
@@ -32,192 +25,142 @@ body{
  var(--bg);
 }
 header{
- height:70px;flex-shrink:0;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 18px;
- border-bottom:1px solid var(--border);
- background:#0b0b1deF;
+ height:70px;flex-shrink:0;display:flex;
+ align-items:center;justify-content:space-between;
+ padding:0 18px;border-bottom:1px solid #ffffff12;
+ background:#0b0b1def;
 }
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
  width:42px;height:42px;border-radius:14px;
- display:grid;place-items:center;
- font-size:24px;font-weight:bold;
- color:white;
+ display:grid;place-items:center;font-size:24px;font-weight:bold;
  background:linear-gradient(135deg,#a855f7,#397dff);
  box-shadow:0 0 25px #8b42ff55;
 }
 .brand h1{font-size:18px;letter-spacing:2px;margin:0}
 .brand small{font-size:9px;color:var(--muted);letter-spacing:1.5px}
 .status{
- font-size:11px;color:#8debb5;
- padding:7px 11px;border:1px solid #39d98a33;
- border-radius:20px;background:#39d98a0c;
+ font-size:11px;color:#8debb5;padding:7px 11px;
+ border:1px solid #39d98a33;border-radius:20px;
+ background:#39d98a0c;
 }
 .status span{color:#39e99b;margin-right:5px}
-
 main{flex:1;min-height:0;overflow-y:auto;padding:20px 14px 30px}
 .container{max-width:780px;margin:auto}
-
 .hero{
  padding:25px 22px;border:1px solid #a855f733;
  border-radius:24px;
  background:
  radial-gradient(circle at 90% 0%,#7439c72c,transparent 45%),
  linear-gradient(135deg,#17152f,#101328);
- box-shadow:0 12px 40px #0003;
  display:flex;align-items:center;justify-content:space-between;
  gap:15px;min-height:175px;
 }
 .hero-copy{max-width:430px}
-.eyebrow{
- color:#b68aff;font-size:10px;font-weight:bold;
- letter-spacing:2px;margin-bottom:13px;
-}
+.eyebrow{color:#b68aff;font-size:10px;font-weight:bold;letter-spacing:2px;margin-bottom:13px}
 .hero h2{font-size:clamp(25px,6vw,36px);margin:0 0 9px}
 .hero h2 span{
  background:linear-gradient(90deg,#c084fc,#61a5ff);
- -webkit-background-clip:text;background-clip:text;
- color:transparent;
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero p{font-size:13px;line-height:1.7;color:#b9bad6;margin:0}
 .hero-symbol{
- width:95px;height:95px;flex-shrink:0;
- display:grid;place-items:center;
- font-size:53px;color:#d5b5ff;
- border-radius:30px;
- border:1px solid #ad70ff55;
- background:linear-gradient(145deg,#9b51ff30,#398bff20);
+ width:95px;height:95px;flex-shrink:0;display:grid;place-items:center;
+ font-size:53px;color:#d5b5ff;border-radius:30px;
+ border:1px solid #ad70ff55;background:#9b51ff20;
  box-shadow:0 0 35px #8b42ff22;
 }
 .section-title{
- margin:25px 3px 13px;
- color:#c7c3e5;font-size:11px;
- letter-spacing:1.5px;font-weight:bold;
+ margin:25px 3px 13px;color:#c7c3e5;
+ font-size:11px;letter-spacing:1.5px;font-weight:bold;
 }
 .features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .feature{
- min-height:100px;padding:15px;
- text-align:left;color:white;
- border:1px solid var(--border);
- border-radius:17px;
+ min-height:100px;padding:15px;text-align:left;color:white;
+ border:1px solid #ffffff12;border-radius:17px;
  background:linear-gradient(145deg,#17172f,#101326);
- cursor:pointer;transition:.2s;
+ cursor:pointer;
 }
 .feature:active{transform:scale(.97);border-color:#a855f7}
-.feature .icon{
- display:block;font-size:23px;margin-bottom:10px;
- color:#b98aff;
-}
+.feature .icon{display:block;font-size:23px;margin-bottom:10px;color:#b98aff}
 .feature strong{display:block;font-size:13px}
 .feature small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
-
-.history-head{
- display:flex;align-items:center;justify-content:space-between;
- margin:26px 3px 12px;
-}
+.history-head{display:flex;align-items:center;justify-content:space-between;margin:26px 3px 12px}
 .history-head strong{font-size:13px}
-.history-head button{
- border:0;background:none;color:#bb91ff;font-size:11px;
-}
+.history-head button{border:0;background:none;color:#bb91ff;font-size:11px}
 .history-list{display:flex;flex-direction:column;gap:7px}
 .history-item{
- padding:12px 14px;border-radius:12px;
- background:#121329;border:1px solid var(--border);
- color:#d9d8ed;font-size:12px;
+ padding:12px 14px;border-radius:12px;background:#121329;
+ border:1px solid #ffffff12;color:#d9d8ed;font-size:12px;
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-
 #chat{display:flex;flex-direction:column;gap:17px;margin-top:22px}
+.message-wrap{display:flex;flex-direction:column;max-width:100%}
+.message-wrap.user-wrap{align-items:flex-end}
+.message-wrap.bot-wrap{align-items:flex-start}
 .msg{
- max-width:94%;padding:14px 16px;
- border-radius:18px;font-size:15px;
- line-height:1.75;overflow-wrap:anywhere;
+ max-width:94%;padding:14px 16px;border-radius:18px;
+ font-size:15px;line-height:1.75;overflow-wrap:anywhere;
  animation:appear .2s ease;
 }
-.bot{
- align-self:flex-start;
- background:linear-gradient(145deg,#17172f,#111426);
- border:1px solid #a855f729;
- border-top-left-radius:5px;
-}
-.user{
- align-self:flex-end;
- background:linear-gradient(135deg,#7135c5,#315dbb);
- border:1px solid #b58aff44;
- border-top-right-radius:5px;
-}
+.bot{background:linear-gradient(145deg,#17172f,#111426);border:1px solid #a855f729;border-top-left-radius:5px}
+.user{background:linear-gradient(135deg,#7135c5,#315dbb);border:1px solid #b58aff44;border-top-right-radius:5px}
 .bot p{margin:8px 0}
-.bot h1,.bot h2,.bot h3{
- color:#8dcaff;line-height:1.4;margin:17px 0 8px;
-}
-.bot h1{font-size:23px}
-.bot h2{font-size:20px}
-.bot h3{font-size:17px}
+.bot h1,.bot h2,.bot h3{color:#8dcaff;line-height:1.4;margin:17px 0 8px}
+.bot h1{font-size:23px}.bot h2{font-size:20px}.bot h3{font-size:17px}
 .bot strong{color:#d4aaff}
 .bot ul,.bot ol{padding-left:23px;margin:10px 0}
 .bot li{margin:6px 0}
-.bot code{
- background:#252044;padding:2px 5px;
- border-radius:5px;color:#91d8ff;
+.bot code{background:#252044;padding:2px 5px;border-radius:5px;color:#91d8ff}
+.msg img{display:block;width:100%;max-width:340px;border-radius:12px;margin-top:10px}
+.actions{
+ display:flex;align-items:center;gap:5px;margin:6px 0 0 5px;
+ flex-wrap:wrap;
 }
-.msg img{
- display:block;width:100%;max-width:340px;
- border-radius:12px;margin-top:10px;
+.actions button{
+ border:0;background:transparent;color:#8989a8;
+ font-size:17px;padding:7px 9px;border-radius:9px;cursor:pointer;
 }
-@keyframes appear{
- from{opacity:0;transform:translateY(7px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.composer-area{
- flex-shrink:0;padding:10px 13px 5px;
- background:linear-gradient(transparent,#080817 18%);
-}
+.actions button:active,.actions button.active{color:#b98aff;background:#a855f718}
+.actions button:disabled{opacity:.4}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.composer-area{flex-shrink:0;padding:10px 13px 5px;background:linear-gradient(transparent,#080817 18%)}
 #previewImagem{
- display:none;max-width:780px;margin:0 auto 9px;
- padding:9px;background:#17172f;
- border:1px solid #a855f755;border-radius:13px;
+ display:none;max-width:780px;margin:0 auto 9px;padding:9px;
+ background:#17172f;border:1px solid #a855f755;border-radius:13px;
  align-items:center;gap:10px;
 }
-#imagemMiniatura{
- width:55px;height:55px;object-fit:cover;border-radius:9px;
-}
+#imagemMiniatura{width:55px;height:55px;object-fit:cover;border-radius:9px}
 #previewImagem span{font-size:12px;color:#ddd}
-#removerImagem{
- margin-left:auto;background:none;border:0;
- color:#ff8cae;font-size:13px;padding:8px;
-}
+#removerImagem{margin-left:auto;background:none;border:0;color:#ff8cae;font-size:15px;padding:8px}
 #form{
- max-width:780px;margin:auto;
- display:flex;align-items:center;gap:8px;
- padding:7px 9px;border-radius:19px;
- background:#131329;
- border:1px solid #a855f766;
- box-shadow:0 0 24px #7336c522;
+ max-width:780px;margin:auto;display:flex;align-items:center;gap:8px;
+ padding:7px 9px;border-radius:19px;background:#131329;
+ border:1px solid #a855f766;box-shadow:0 0 24px #7336c522;
 }
-#anexar{
- width:40px;height:42px;flex-shrink:0;
- border:0;border-radius:12px;
- background:#22203e;color:#c6a1ff;
- font-size:22px;cursor:pointer;
+#anexar,#microfone{
+ width:40px;height:42px;flex-shrink:0;border:0;border-radius:12px;
+ background:#22203e;color:#c6a1ff;font-size:21px;cursor:pointer;
 }
-#msg{
- flex:1;min-width:0;padding:12px 3px;
- border:0;outline:0;background:transparent;
- color:white;font:inherit;font-size:14px;
-}
+#msg{flex:1;min-width:0;padding:12px 3px;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:14px}
 #msg::placeholder{color:#9292b5}
 #enviar{
- width:43px;height:43px;flex-shrink:0;
- border:0;border-radius:13px;
+ width:43px;height:43px;flex-shrink:0;border:0;border-radius:13px;
  color:white;font-size:20px;cursor:pointer;
  background:linear-gradient(135deg,#a855f7,#397cff);
- box-shadow:0 0 16px #8344e955;
 }
 #enviar:disabled{opacity:.5}
+.voice-area{
+ max-width:780px;margin:9px auto 0;display:flex;justify-content:center;
+}
+#modoVoz{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ padding:10px 17px;border:1px solid #397cff66;border-radius:30px;
+ color:#a9c9ff;background:#397cff17;font-size:12px;cursor:pointer;
+}
+#modoVoz.active{background:#397cff35;box-shadow:0 0 20px #397cff55;color:white}
+#modoVoz:disabled{opacity:.5}
 footer{text-align:center;color:#696987;font-size:9px;padding:8px}
-
 @media(max-width:430px){
  main{padding:14px 11px 25px}
  .hero{padding:20px 15px;min-height:155px}
@@ -233,10 +176,7 @@ footer{text-align:center;color:#696987;font-size:9px;padding:8px}
 <header>
  <div class="brand">
   <div class="logo">T</div>
-  <div>
-   <h1>TITAN AI</h1>
-   <small>INTELIGÊNCIA EM EVOLUÇÃO</small>
-  </div>
+  <div><h1>TITAN AI</h1><small>INTELIGÊNCIA EM EVOLUÇÃO</small></div>
  </div>
  <div class="status"><span>●</span> Online</div>
 </header>
@@ -253,28 +193,11 @@ footer{text-align:center;color:#696987;font-size:9px;padding:8px}
   </section>
 
   <div class="section-title">O QUE VAMOS FAZER HOJE?</div>
-
   <div class="features">
-   <button class="feature" data-prompt="Vamos conversar!">
-    <span class="icon">◉</span>
-    <strong>Conversar</strong>
-    <small>Uma conversa inteligente</small>
-   </button>
-   <button class="feature" data-prompt="Crie uma imagem de uma paisagem futurista.">
-    <span class="icon">▧</span>
-    <strong>Criar imagens</strong>
-    <small>Dê vida às suas ideias</small>
-   </button>
-   <button class="feature" data-prompt="Me dê ideias criativas para um projeto.">
-    <span class="icon">✧</span>
-    <strong>Explorar ideias</strong>
-    <small>Descubra novas possibilidades</small>
-   </button>
-   <button class="feature" data-prompt="Me ajude a resolver um problema.">
-    <span class="icon">⌘</span>
-    <strong>Resolver problemas</strong>
-    <small>Pense comigo</small>
-   </button>
+   <button class="feature" data-prompt="Vamos conversar!"><span class="icon">◉</span><strong>Conversar</strong><small>Uma conversa inteligente</small></button>
+   <button class="feature" data-prompt="Crie uma imagem de uma paisagem futurista."><span class="icon">▧</span><strong>Criar imagens</strong><small>Dê vida às suas ideias</small></button>
+   <button class="feature" data-prompt="Me dê ideias criativas para um projeto."><span class="icon">✧</span><strong>Explorar ideias</strong><small>Descubra possibilidades</small></button>
+   <button class="feature" data-prompt="Me ajude a resolver um problema."><span class="icon">⌘</span><strong>Resolver problemas</strong><small>Pense comigo</small></button>
   </div>
 
   <div class="history-head">
@@ -292,13 +215,16 @@ footer{text-align:center;color:#696987;font-size:9px;padding:8px}
   <span>Imagem pronta para enviar</span>
   <button type="button" id="removerImagem">✕</button>
  </div>
-
  <form id="form">
   <input type="file" id="arquivoImagem" accept="image/*" hidden>
   <button type="button" id="anexar" aria-label="Anexar imagem">＋</button>
+  <button type="button" id="microfone" aria-label="Ditado por voz">🎙</button>
   <input id="msg" placeholder="Converse com a TITAN..." autocomplete="off">
   <button id="enviar" type="submit">➤</button>
  </form>
+ <div class="voice-area">
+  <button id="modoVoz" type="button">🔵 <span>Conversar por voz</span></button>
+ </div>
  <footer>TITAN AI • SISTEMA ONLINE</footer>
 </div>
 
@@ -309,15 +235,19 @@ const input=document.getElementById("msg");
 const botao=document.getElementById("enviar");
 const welcome=document.getElementById("welcome");
 const historyList=document.getElementById("historyList");
-
 const arquivoImagem=document.getElementById("arquivoImagem");
 const anexar=document.getElementById("anexar");
 const previewImagem=document.getElementById("previewImagem");
 const imagemMiniatura=document.getElementById("imagemMiniatura");
 const removerImagem=document.getElementById("removerImagem");
+const microfone=document.getElementById("microfone");
+const modoVoz=document.getElementById("modoVoz");
 
 let imagemSelecionada=null;
 let historico=[];
+let reconhecimento=null;
+let vozAtiva=false;
+let falarResposta=false;
 
 try{
  historico=JSON.parse(localStorage.getItem("titan_historico")||"[]");
@@ -330,23 +260,23 @@ function salvarHistorico(){
 }
 
 function adicionar(classe,texto){
+ const wrap=document.createElement("div");
+ wrap.className="message-wrap "+(classe==="user"?"user-wrap":"bot-wrap");
  const d=document.createElement("div");
  d.className="msg "+classe;
  d.textContent=texto;
- chat.appendChild(d);
- d.scrollIntoView({behavior:"smooth",block:"end"});
+ wrap.appendChild(d);
+ chat.appendChild(wrap);
+ wrap.scrollIntoView({behavior:"smooth",block:"end"});
  return d;
 }
 
 function formatarTexto(elemento,texto){
  const linhas=texto.split("\n");
- let lista=null;
- let tipoLista=null;
-
+ let lista=null,tipoLista=null;
  linhas.forEach(linha=>{
   const t=linha.trim();
   if(!t){lista=null;tipoLista=null;return;}
-
   const titulo=t.match(/^(#{1,3})\s+(.+)$/);
   if(titulo){
    lista=null;
@@ -355,10 +285,8 @@ function formatarTexto(elemento,texto){
    elemento.appendChild(el);
    return;
   }
-
   const item=t.match(/^[-*]\s+(.+)$/);
   const numerado=t.match(/^\d+[.)]\s+(.+)$/);
-
   if(item||numerado){
    const tipo=item?"ul":"ol";
    if(!lista||tipoLista!==tipo){
@@ -371,7 +299,6 @@ function formatarTexto(elemento,texto){
    lista.appendChild(li);
    return;
   }
-
   lista=null;tipoLista=null;
   const p=document.createElement("p");
   adicionarFormatacao(p,t);
@@ -380,43 +307,94 @@ function formatarTexto(elemento,texto){
 }
 
 function adicionarFormatacao(elemento,texto){
- const partes=texto.split(/(\*\*.*?\*\*|`[^`]+`)/g);
- partes.forEach(parte=>{
+ texto.split(/(\*\*.*?\*\*|`[^`]+`)/g).forEach(parte=>{
   if(parte.startsWith("**")&&parte.endsWith("**")){
-   const strong=document.createElement("strong");
-   strong.textContent=parte.slice(2,-2);
-   elemento.appendChild(strong);
+   const el=document.createElement("strong");
+   el.textContent=parte.slice(2,-2);
+   elemento.appendChild(el);
   }else if(parte.startsWith("`")&&parte.endsWith("`")){
-   const code=document.createElement("code");
-   code.textContent=parte.slice(1,-1);
-   elemento.appendChild(code);
-  }else{
-   elemento.appendChild(document.createTextNode(parte));
-  }
+   const el=document.createElement("code");
+   el.textContent=parte.slice(1,-1);
+   elemento.appendChild(el);
+  }else elemento.appendChild(document.createTextNode(parte));
  });
 }
 
 function atualizarHistorico(){
  historyList.innerHTML="";
- historico.filter(m=>m.role==="user")
- .slice(-3).reverse().forEach(m=>{
+ historico.filter(m=>m.role==="user").slice(-3).reverse().forEach(m=>{
   const item=document.createElement("div");
   item.className="history-item";
-  item.textContent="✦  "+m.content;
+  item.textContent="✦ "+m.content;
   historyList.appendChild(item);
  });
 }
 
-function restaurarConversa(){
- if(!historico.length)return;
- if(welcome)welcome.remove();
+function falar(texto){
+ if(!("speechSynthesis" in window)){
+  alert("Seu navegador não oferece leitura de voz.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const fala=new SpeechSynthesisUtterance(texto);
+ fala.lang="pt-BR";
+ fala.rate=1;
+ speechSynthesis.speak(fala);
+}
 
- historico.forEach(m=>{
-  if(!m||typeof m.content!=="string")return;
-  const el=adicionar(m.role==="user"?"user":"bot","");
-  if(m.role==="user")el.textContent=m.content;
-  else formatarTexto(el,m.content);
+function adicionarAcoes(elemento,texto){
+ const wrap=elemento.closest(".message-wrap");
+ const acoes=document.createElement("div");
+ acoes.className="actions";
+
+ const criarBotao=(icone,acao,titulo)=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=icone;b.title=titulo;
+  b.setAttribute("aria-label",titulo);
+  b.addEventListener("click",acao);
+  acoes.appendChild(b);
+  return b;
+ };
+
+ criarBotao("▢",()=>{
+  if(navigator.clipboard?.writeText){
+   navigator.clipboard.writeText(texto)
+    .then(()=>alert("Resposta copiada!"))
+    .catch(()=>alert("Não foi possível copiar."));
+  }else alert("Copiar não está disponível neste navegador.");
+ },"Copiar resposta");
+
+ criarBotao("👍",e=>{}, "Gostei").addEventListener("click",e=>{
+  const b=e.currentTarget;
+  b.classList.toggle("active");
+  b.title=b.classList.contains("active")?"Avaliação registrada":"Gostei";
  });
+
+ criarBotao("👎",e=>{}, "Não gostei").addEventListener("click",e=>{
+  const b=e.currentTarget;
+  b.classList.toggle("active");
+  b.title=b.classList.contains("active")?"Avaliação registrada":"Não gostei";
+ });
+
+ criarBotao("🔊",()=>{
+  falar(texto);
+ },"Ouvir resposta");
+
+ criarBotao("↗",async()=>{
+  if(navigator.share){
+   try{await navigator.share({title:"Resposta da TITAN",text:texto});}
+   catch(e){}
+  }else if(navigator.clipboard){
+   await navigator.clipboard.writeText(texto);
+   alert("Resposta copiada para compartilhar.");
+  }else alert("Compartilhamento indisponível.");
+ },"Compartilhar");
+
+ criarBotao("⋮",()=>{
+  if(confirm("Deseja ouvir esta resposta?"))falar(texto);
+ },"Mais opções");
+
+ wrap.appendChild(acoes);
 }
 
 function converterImagem(arquivo){
@@ -440,24 +418,35 @@ function converterImagem(arquivo){
  });
 }
 
+function restaurarConversa(){
+ if(!historico.length)return;
+ if(welcome)welcome.remove();
+ historico.forEach(m=>{
+  if(!m||typeof m.content!=="string")return;
+  const el=adicionar(m.role==="user"?"user":"bot","");
+  if(m.role==="user")el.textContent=m.content;
+  else{
+   formatarTexto(el,m.content);
+   adicionarAcoes(el,m.content);
+  }
+ });
+}
+
 anexar.addEventListener("click",()=>arquivoImagem.click());
 
 arquivoImagem.addEventListener("change",()=>{
  const arquivo=arquivoImagem.files[0];
  if(!arquivo)return;
-
  if(!arquivo.type.startsWith("image/")){
   alert("Selecione uma imagem válida.");
   arquivoImagem.value="";
   return;
  }
-
  if(arquivo.size>10*1024*1024){
   alert("A imagem precisa ter menos de 10 MB.");
   arquivoImagem.value="";
   return;
  }
-
  imagemSelecionada=arquivo;
  imagemMiniatura.src=URL.createObjectURL(arquivo);
  previewImagem.style.display="flex";
@@ -468,6 +457,68 @@ removerImagem.addEventListener("click",()=>{
  arquivoImagem.value="";
  imagemMiniatura.removeAttribute("src");
  previewImagem.style.display="none";
+});
+
+function iniciarReconhecimento(destino){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert("O reconhecimento de voz não está disponível neste navegador. Tente usar o Chrome.");
+  return;
+ }
+ if(reconhecimento){
+  reconhecimento.stop();
+  reconhecimento=null;
+ }
+ reconhecimento=new SpeechRecognition();
+ reconhecimento.lang="pt-BR";
+ reconhecimento.continuous=false;
+ reconhecimento.interimResults=false;
+
+ reconhecimento.onstart=()=>{
+  microfone.classList.add("active");
+  modoVoz.classList.add("active");
+  modoVoz.querySelector("span").textContent="Estou ouvindo...";
+ };
+
+ reconhecimento.onresult=e=>{
+  const texto=e.results[0][0].transcript;
+  if(destino==="ditado"){
+   input.value+=(input.value?" ":"")+texto;
+   input.focus();
+  }else{
+   input.value=texto;
+   form.requestSubmit();
+  }
+ };
+
+ reconhecimento.onerror=e=>{
+  console.log("Erro de voz:",e.error);
+  if(e.error!=="no-speech")alert("Não consegui reconhecer sua voz. Tente novamente.");
+ };
+
+ reconhecimento.onend=()=>{
+  microfone.classList.remove("active");
+  modoVoz.classList.remove("active");
+  modoVoz.querySelector("span").textContent="Conversar por voz";
+  reconhecimento=null;
+  vozAtiva=false;
+ };
+
+ reconhecimento.start();
+}
+
+microfone.addEventListener("click",()=>{
+ iniciarReconhecimento("ditado");
+});
+
+modoVoz.addEventListener("click",()=>{
+ if(vozAtiva){
+  if(reconhecimento)reconhecimento.stop();
+  return;
+ }
+ vozAtiva=true;
+ falarResposta=true;
+ iniciarReconhecimento("conversa");
 });
 
 document.querySelectorAll(".feature").forEach(b=>{
@@ -490,26 +541,19 @@ atualizarHistorico();
 
 form.addEventListener("submit",async e=>{
  e.preventDefault();
-
  const mensagem=input.value.trim();
  if((!mensagem&&!imagemSelecionada)||botao.disabled)return;
 
  if(welcome)welcome.remove();
-
  input.value="";
  botao.disabled=true;
 
  const imagemAtual=imagemSelecionada;
  const textoUsuario=mensagem||(imagemAtual?"Analise esta imagem.":"");
-
- const bolhaUsuario=adicionar(
-  "user",
-  imagemAtual?"📷 Imagem enviada\n"+mensagem:mensagem
- );
+ const bolhaUsuario=adicionar("user",imagemAtual?"📷 Imagem enviada\n"+mensagem:mensagem);
+ let imagemBase64=null;
 
  try{
-  let imagemBase64=null;
-
   if(imagemAtual){
    imagemBase64=await converterImagem(imagemAtual);
    const img=document.createElement("img");
@@ -529,23 +573,18 @@ form.addEventListener("submit",async e=>{
 
   if(querImagem&&!imagemBase64){
    const aguarde=adicionar("bot","🎨 Criando sua imagem...");
-
    const resposta=await fetch("/api/generate-image",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
+    method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({prompt:mensagem})
    });
-
    const data=await resposta.json();
    if(!resposta.ok)throw new Error(data.error||"Falha na geração.");
    if(!data.imagem)throw new Error("Imagem não recebida.");
-
    aguarde.textContent="✨ Imagem criada!";
    const img=document.createElement("img");
-   img.src=data.imagem;
-   img.alt=mensagem;
+   img.src=data.imagem;img.alt=mensagem;
    aguarde.appendChild(img);
-
+   adicionarAcoes(aguarde,"Imagem criada pela TITAN.");
    botao.disabled=false;
    input.focus();
    return;
@@ -555,58 +594,10 @@ form.addEventListener("submit",async e=>{
    role:"user",
    content:imagemBase64?"📷 Imagem enviada: "+textoUsuario:mensagem
   });
-
   salvarHistorico();
 
   const mensagensEnviar=historico.map((m,i)=>{
    if(imagemBase64&&i===historico.length-1){
     return {
      role:"user",
-     content:[
-      {type:"text",text:textoUsuario},
-      {type:"image_url",image_url:{url:imagemBase64}}
-     ]
-    };
-   }
-   return m;
-  });
-
-  const aguarde=adicionar("bot","TITAN está pensando...");
-
-  const r=await fetch("/api/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({mensagens:mensagensEnviar})
-  });
-
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.texto||"Erro na conexão.");
-
-  aguarde.textContent="";
-  formatarTexto(aguarde,data.texto);
-
-  historico.push({role:"assistant",content:data.texto});
-  salvarHistorico();
-
- }catch(err){
-  console.error("ERRO TITAN:",err);
-  adicionar("bot","Não consegui processar sua solicitação: "+err.message);
-
-  if(historico.length&&historico[historico.length-1].role==="user"){
-   historico.pop();
-   salvarHistorico();
-  }
- }
-
- botao.disabled=false;
- input.focus();
-});
-
-if("serviceWorker"in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("/service-worker.js");
- });
-}
-</script>
-</body>
-</html>
+     content

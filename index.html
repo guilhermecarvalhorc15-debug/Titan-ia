@@ -17,10 +17,9 @@ body{
 button,input{font:inherit}
 button{color:white;cursor:pointer}
 button:active{transform:scale(.96)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 .screen{display:none;min-height:100dvh}
 .screen.active{display:flex;flex-direction:column}
-
 .round{
  width:43px;height:43px;border-radius:50%;
  background:#ffffff18;border:1px solid #ffffff40;font-size:22px
@@ -29,8 +28,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
- width:46px;height:46px;border-radius:50%;
- display:grid;place-items:center;
+ width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
  background:linear-gradient(135deg,#e5c3ff,#874ac0);
  font-size:24px;font-weight:bold;border:1px solid #ffffff88
 }
@@ -42,8 +40,7 @@ h1 span{color:#d8b2ff}
  border:1px solid #ffffff35;border-radius:40px;background:#ffffff16
 }
 .search input{
- flex:1;min-width:0;background:none;border:0;outline:0;
- color:white;padding:10px
+ flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:10px
 }
 input::placeholder{color:#d1bfdf}
 .search button{
@@ -62,15 +59,12 @@ input::placeholder{color:#d1bfdf}
 .heading{margin:24px 0 12px;font-weight:bold;font-size:14px}
 .recent{
  width:100%;padding:12px;border-radius:40px;margin-bottom:8px;
- border:1px solid #ffffff25;background:#ffffff19;
- text-align:left;font-size:13px
+ border:1px solid #ffffff25;background:#ffffff19;text-align:left;font-size:13px
 }
-
 #chat{padding-top:env(safe-area-inset-top)}
 .header{
- display:grid;grid-template-columns:44px 1fr 44px;
- align-items:center;text-align:center;padding:11px 14px;
- border-bottom:1px solid #ffffff20
+ display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
+ text-align:center;padding:11px 14px;border-bottom:1px solid #ffffff20
 }
 .messages{flex:1;overflow-y:auto;padding:16px 15px 20px}
 .welcome{text-align:center;max-width:300px;margin:65px auto 30px}
@@ -78,21 +72,23 @@ input::placeholder{color:#d1bfdf}
 .welcome p{font-size:13px;line-height:1.6;color:#d4c2e3}
 .bubble{
  width:fit-content;max-width:92%;padding:13px 14px;margin:12px 0;
- border-radius:19px 19px 19px 5px;
- border:1px solid #ffffff30;
+ border-radius:19px 19px 19px 5px;border:1px solid #ffffff30;
  background:linear-gradient(145deg,#ffffff30,#ffffff10);
- font-size:14px;line-height:1.6;white-space:pre-wrap;
- overflow-wrap:anywhere
+ font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere
 }
 .bubble.user{
- margin-left:auto;border-radius:19px 19px 5px 19px;
- background:#8755ac66
+ margin-left:auto;border-radius:19px 19px 5px 19px;background:#8755ac66
 }
 .bubble img{display:block;max-width:100%;border-radius:11px;margin-top:8px}
-.actions{display:flex;gap:10px;margin:0 0 15px 4px}
-.actions button{
- border:0;background:transparent;color:#d9c6e8;padding:6px
+.actions{
+ display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+ margin:0 0 15px 4px
 }
+.actions button{
+ border:0;background:transparent;color:#999;padding:6px;
+ font-size:25px;line-height:1;min-width:35px;min-height:38px
+}
+.actions button:active{color:#a875e8}
 .composer{
  display:flex;gap:7px;align-items:center;
  padding:11px 10px calc(11px + env(safe-area-inset-bottom));
@@ -109,7 +105,6 @@ input::placeholder{color:#d1bfdf}
 }
 .send{background:linear-gradient(135deg,#d5a9fa,#8852b9)}
 .blue{background:#347ff0;border:0}
-
 #voice{
  align-items:center;justify-content:space-between;text-align:center;
  padding:23px 20px calc(24px + env(safe-area-inset-bottom))
@@ -120,8 +115,7 @@ input::placeholder{color:#d1bfdf}
  background:#ffffff18;border:1px solid #ffffff40;font-size:21px
 }
 .voice-center{
- margin:auto 0;display:flex;align-items:center;
- flex-direction:column;gap:25px
+ margin:auto 0;display:flex;align-items:center;flex-direction:column;gap:25px
 }
 .orb{
  width:150px;height:150px;border-radius:50%;
@@ -130,9 +124,7 @@ input::placeholder{color:#d1bfdf}
  animation:pulse 3s ease-in-out infinite
 }
 @keyframes pulse{50%{transform:scale(1.06)}}
-.voice-text{
- max-width:300px;font-size:18px;line-height:1.5;color:#e9d9f4
-}
+.voice-text{max-width:300px;font-size:18px;line-height:1.5;color:#e9d9f4}
 .voice-controls{display:flex;align-items:center;justify-content:center;gap:23px}
 .voice-controls button{
  width:53px;height:53px;border-radius:50%;
@@ -174,23 +166,19 @@ input::placeholder{color:#d1bfdf}
 
  <div class="grid">
   <button class="tile" id="openChat">
-   <div class="symbol">✧</div>
-   <strong>Chat Assistant</strong>
+   <div class="symbol">✧</div><strong>Chat Assistant</strong>
    <small>Converse, tire dúvidas e resolva problemas.</small>
   </button>
   <button class="tile" id="openImage">
-   <div class="symbol">▧</div>
-   <strong>Image Assistant</strong>
+   <div class="symbol">▧</div><strong>Image Assistant</strong>
    <small>Envie uma imagem para conversar sobre ela.</small>
   </button>
   <button class="tile" id="openVoice">
-   <div class="symbol">♫</div>
-   <strong>Voice Assistant</strong>
+   <div class="symbol">♫</div><strong>Voice Assistant</strong>
    <small>Converse com a TITAN usando sua voz.</small>
   </button>
   <button class="tile" id="creative">
-   <div class="symbol">✦</div>
-   <strong>Creative AI</strong>
+   <div class="symbol">✦</div><strong>Creative AI</strong>
    <small>Transforme suas ideias em projetos.</small>
   </button>
  </div>
@@ -231,13 +219,11 @@ input::placeholder{color:#d1bfdf}
   <span style="align-self:center">TITAN · VOICE AI</span>
   <button id="voiceMenu">⋮</button>
  </div>
-
  <div class="voice-center">
   <div id="voiceStatus">Pronta para conversar</div>
   <div class="orb"></div>
   <div class="voice-text">Converse comigo. Suas ideias ganham vida com a TITAN.</div>
  </div>
-
  <div class="voice-controls">
   <button id="voiceToChat">☷</button>
   <button class="main" id="voiceStart">🎙</button>
@@ -270,10 +256,7 @@ function notice(message){
 
 function showScreen(id){
  const target = $(id);
- if(!target){
-  console.error("Tela não encontrada:",id);
-  return;
- }
+ if(!target) return;
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  target.classList.add("active");
 }
@@ -284,7 +267,6 @@ function addMessage(text,who,image){
 
  const bubble = document.createElement("div");
  bubble.className = "bubble " + (who==="user" ? "user" : "");
-
  if(text) bubble.textContent = text;
 
  if(image){
@@ -299,37 +281,89 @@ function addMessage(text,who,image){
  return bubble;
 }
 
+function copyText(text){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(text);
+ }
+ return Promise.reject(new Error("Área de transferência indisponível"));
+}
+
+/* SEIS AÇÕES DA RESPOSTA */
 function addActions(bubble,text){
  const bar = document.createElement("div");
  bar.className = "actions";
 
- const copy = document.createElement("button");
- copy.textContent = "▢";
- copy.title = "Copiar resposta";
- copy.onclick = async()=>{
+ function makeButton(symbol,title,action){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = symbol;
+  button.title = title;
+  button.setAttribute("aria-label",title);
+  button.addEventListener("click",action);
+  bar.appendChild(button);
+ }
+
+ makeButton("▢","Copiar",async()=>{
   try{
-   await navigator.clipboard.writeText(text);
+   await copyText(text);
    notice("Resposta copiada!");
-  }catch(error){
+  }catch(e){
    notice("Não foi possível copiar.");
   }
- };
+ });
 
- const sound = document.createElement("button");
- sound.textContent = "🔊";
- sound.title = "Ouvir resposta";
- sound.onclick = ()=>speakOnce(text);
+ makeButton("👍","Gostei",()=>{
+  notice("Obrigado pelo feedback!");
+ });
 
- bar.append(copy,sound);
+ makeButton("👎","Não gostei",()=>{
+  notice("Feedback recebido!");
+ });
+
+ makeButton("🔊","Ouvir",()=>{
+  speakOnce(text);
+ });
+
+ makeButton("•","Compartilhar",async()=>{
+  try{
+   if(navigator.share){
+    await navigator.share({title:"TITAN AI",text:text});
+   }else{
+    await copyText(text);
+    notice("Texto copiado para compartilhar!");
+   }
+  }catch(e){
+   if(e.name!=="AbortError") notice("Não foi possível compartilhar.");
+  }
+ });
+
+ makeButton("⋮","Mais opções",()=>{
+  const choice = prompt("1 - Copiar resposta\n2 - Compartilhar resposta");
+
+  if(choice==="1"){
+   copyText(text).then(
+    ()=>notice("Resposta copiada!"),
+    ()=>notice("Não foi possível copiar.")
+   );
+  }
+
+  if(choice==="2"){
+   if(navigator.share){
+    navigator.share({title:"TITAN AI",text:text}).catch(()=>{});
+   }else{
+    copyText(text).then(()=>notice("Resposta copiada!"));
+   }
+  }
+ });
+
  bubble.after(bar);
 }
 
 function speakOnce(text){
  if(!window.speechSynthesis){
-  notice("Leitura de voz indisponível neste navegador.");
+  notice("Leitura de voz indisponível.");
   return;
  }
-
  speechSynthesis.cancel();
  const utterance = new SpeechSynthesisUtterance(text);
  utterance.lang = "pt-BR";
@@ -338,8 +372,7 @@ function speakOnce(text){
 }
 
 function getAnswer(data){
- if(typeof data === "string") return data;
-
+ if(typeof data==="string") return data;
  return data?.texto ||
         data?.resposta ||
         data?.message ||
@@ -352,14 +385,13 @@ function getAnswer(data){
 async function sendMessage(forcedText){
  if(busy) return;
 
- const text = typeof forcedText === "string"
+ const text = typeof forcedText==="string"
   ? forcedText.trim()
   : $("message").value.trim();
 
  if(!text && !selectedImage) return;
 
  busy = true;
-
  const image = selectedImage;
  selectedImage = null;
  $("message").value = "";
@@ -379,9 +411,7 @@ async function sendMessage(forcedText){
   const response = await fetch("/api/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    mensagens:chatHistory.slice(-20)
-   })
+   body:JSON.stringify({mensagens:chatHistory.slice(-20)})
   });
 
   const raw = await response.text();
@@ -389,8 +419,8 @@ async function sendMessage(forcedText){
 
   try{
    data = JSON.parse(raw);
-  }catch(error){
-   throw new Error("O servidor não retornou JSON válido. Verifique a API.");
+  }catch(e){
+   throw new Error("Resposta inválida do servidor. Confira api/chat.js.");
   }
 
   if(!response.ok){
@@ -398,22 +428,17 @@ async function sendMessage(forcedText){
   }
 
   const answer = getAnswer(data);
-
-  if(!answer){
-   throw new Error("A API respondeu, mas não enviou o texto da resposta.");
-  }
+  if(!answer) throw new Error("A API não enviou uma resposta.");
 
   loading.textContent = answer;
   chatHistory.push({role:"assistant",content:answer});
   addActions(loading,answer);
 
-  if(voiceActive && !voiceMuted){
-   speakVoice(answer);
-  }
+  if(voiceActive && !voiceMuted) speakVoice(answer);
 
  }catch(error){
-  console.error("Erro na comunicação com a TITAN:",error);
-  loading.textContent = "Não consegui responder: " + error.message;
+  console.error("Erro ao enviar:",error);
+  loading.textContent = "Não consegui responder: "+error.message;
   notice("Erro ao enviar mensagem.");
  }finally{
   busy = false;
@@ -432,7 +457,7 @@ function scheduleListening(delay){
 
 async function requestMicrophone(){
  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  throw new Error("O navegador não disponibilizou o microfone. Verifique as permissões do site.");
+  throw new Error("Microfone indisponível. Verifique a permissão do navegador.");
  }
 
  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
@@ -442,15 +467,13 @@ async function requestMicrophone(){
 
 function stopListening(){
  clearTimeout(restartTimer);
-
  if(recognition){
   const old = recognition;
   recognition = null;
   old.onend = null;
   old.onerror = null;
   old.onresult = null;
-
-  try{old.abort();}catch(error){}
+  try{old.abort();}catch(e){}
  }
 }
 
@@ -466,14 +489,11 @@ function startListening(){
 
  const r = new SpeechAPI();
  recognition = r;
-
  r.lang = "pt-BR";
  r.continuous = false;
  r.interimResults = false;
 
- r.onstart = ()=>{
-  $("voiceStatus").textContent = "Estou ouvindo você...";
- };
+ r.onstart = ()=> $("voiceStatus").textContent = "Estou ouvindo você...";
 
  r.onresult = event=>{
   const phrase = event.results?.[0]?.[0]?.transcript;
@@ -484,20 +504,15 @@ function startListening(){
  };
 
  r.onerror = event=>{
-  console.error("Erro de reconhecimento:",event.error);
-
-  if(event.error==="not-allowed" || event.error==="service-not-allowed"){
-   $("voiceStatus").textContent = "Permissão do microfone negada.";
-  }else if(event.error==="no-speech"){
-   $("voiceStatus").textContent = "Não detectei sua voz. Tente novamente.";
-  }else{
-   $("voiceStatus").textContent = "Erro no reconhecimento de voz.";
-  }
+  console.error("Reconhecimento:",event.error);
+  $("voiceStatus").textContent =
+   event.error==="not-allowed" ? "Permissão do microfone negada." :
+   event.error==="no-speech" ? "Não detectei sua voz. Tente novamente." :
+   "Erro no reconhecimento de voz.";
  };
 
  r.onend = ()=>{
   if(recognition===r) recognition = null;
-
   if(voiceActive && !voiceMuted && !speaking && !busy){
    scheduleListening(1000);
   }
@@ -515,24 +530,21 @@ function startListening(){
 async function startVoice(){
  try{
   $("voiceStatus").textContent = "Solicitando acesso ao microfone...";
-
   await requestMicrophone();
 
   voiceActive = true;
   voiceMuted = false;
   speaking = false;
-
   showScreen("voice");
 
   if(window.speechSynthesis) speechSynthesis.cancel();
-
   stopListening();
-  $("voiceStatus").textContent = "Microfone ativado. Pode falar!";
 
+  $("voiceStatus").textContent = "Microfone ativado. Pode falar!";
   scheduleListening(500);
 
  }catch(error){
-  console.error("Erro no microfone:",error);
+  console.error("Microfone:",error);
   notice(error.message || "Não foi possível acessar o microfone.");
  }
 }
@@ -569,11 +581,8 @@ function endVoice(){
  voiceActive = false;
  voiceMuted = false;
  speaking = false;
-
  stopListening();
-
  if(window.speechSynthesis) speechSynthesis.cancel();
-
  showScreen("home");
 }
 
@@ -588,7 +597,7 @@ $("creative").addEventListener("click",()=>{
  $("message").focus();
 });
 
-/* ENVIO DE MENSAGENS */
+/* ENVIO */
 $("send").addEventListener("click",()=>sendMessage());
 
 $("message").addEventListener("keydown",event=>{
@@ -601,7 +610,6 @@ $("message").addEventListener("keydown",event=>{
 $("homeInput").addEventListener("keydown",event=>{
  if(event.key==="Enter"){
   const text = $("homeInput").value.trim();
-
   if(text){
    $("homeInput").value = "";
    showScreen("chat");
@@ -616,10 +624,12 @@ function openImagePicker(){
 }
 
 $("attach").addEventListener("click",openImagePicker);
+
 $("openImage").addEventListener("click",()=>{
  showScreen("chat");
  openImagePicker();
 });
+
 $("recentImage").addEventListener("click",()=>{
  showScreen("chat");
  openImagePicker();
@@ -649,9 +659,7 @@ $("imageFile").addEventListener("change",()=>{
   notice("Imagem selecionada. Escreva uma mensagem ou toque em enviar.");
  };
 
- reader.onerror = ()=>{
-  notice("Não consegui abrir essa imagem.");
- };
+ reader.onerror = ()=>notice("Não consegui abrir a imagem.");
 
  reader.readAsDataURL(file);
  $("imageFile").value = "";
@@ -702,11 +710,8 @@ $("voiceToChat").addEventListener("click",()=>{
  voiceActive = false;
  voiceMuted = false;
  speaking = false;
-
  stopListening();
-
  if(window.speechSynthesis) speechSynthesis.cancel();
-
  showScreen("chat");
 });
 
@@ -730,42 +735,4 @@ $("homeMic").addEventListener("click",async()=>{
   await requestMicrophone();
 
   const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if(!SpeechAPI){
-   notice("Reconhecimento de voz não disponível neste navegador.");
-   return;
-  }
-
-  const r = new SpeechAPI();
-  r.lang = "pt-BR";
-  r.continuous = false;
-  r.interimResults = false;
-
-  r.onresult = event=>{
-   $("homeInput").value = event.results[0][0].transcript;
-  };
-
-  r.onerror = event=>{
-   notice("Erro de voz: "+event.error);
-  };
-
-  try{
-   r.start();
-  }catch(error){
-   notice("Não foi possível iniciar o microfone.");
-  }
-
- }catch(error){
-  console.error(error);
-  notice(error.message || "Permita o acesso ao microfone.");
- }
-});
-
-$("homeMenu").addEventListener("click",()=>{
- notice("TITAN AI está pronta!");
-});
-
-console.log("TITAN AI carregada.");
-</script>
-</body>
-</html>
+  if

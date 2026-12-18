@@ -15,11 +15,12 @@ body{
  color:white;font-family:Arial,sans-serif
 }
 button,input{font:inherit}
-button{color:white;cursor:pointer}
+button{color:white;cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.96)}
 button:disabled{opacity:.5}
 .screen{display:none;min-height:100dvh}
 .screen.active{display:flex;flex-direction:column}
+
 .round{
  width:43px;height:43px;border-radius:50%;
  background:#ffffff18;border:1px solid #ffffff40;font-size:22px
@@ -28,7 +29,8 @@ button:disabled{opacity:.5}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
- width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+ width:46px;height:46px;border-radius:50%;
+ display:grid;place-items:center;
  background:linear-gradient(135deg,#e5c3ff,#874ac0);
  font-size:24px;font-weight:bold;border:1px solid #ffffff88
 }
@@ -40,7 +42,8 @@ h1 span{color:#d8b2ff}
  border:1px solid #ffffff35;border-radius:40px;background:#ffffff16
 }
 .search input{
- flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:10px
+ flex:1;min-width:0;background:none;border:0;outline:0;
+ color:white;padding:10px
 }
 input::placeholder{color:#d1bfdf}
 .search button{
@@ -59,12 +62,15 @@ input::placeholder{color:#d1bfdf}
 .heading{margin:24px 0 12px;font-weight:bold;font-size:14px}
 .recent{
  width:100%;padding:12px;border-radius:40px;margin-bottom:8px;
- border:1px solid #ffffff25;background:#ffffff19;text-align:left;font-size:13px
+ border:1px solid #ffffff25;background:#ffffff19;
+ text-align:left;font-size:13px
 }
+
 #chat{padding-top:env(safe-area-inset-top)}
 .header{
- display:grid;grid-template-columns:44px 1fr 44px;align-items:center;
- text-align:center;padding:11px 14px;border-bottom:1px solid #ffffff20
+ display:grid;grid-template-columns:44px 1fr 44px;
+ align-items:center;text-align:center;padding:11px 14px;
+ border-bottom:1px solid #ffffff20
 }
 .messages{flex:1;overflow-y:auto;padding:16px 15px 20px}
 .welcome{text-align:center;max-width:300px;margin:65px auto 30px}
@@ -72,12 +78,15 @@ input::placeholder{color:#d1bfdf}
 .welcome p{font-size:13px;line-height:1.6;color:#d4c2e3}
 .bubble{
  width:fit-content;max-width:92%;padding:13px 14px;margin:12px 0;
- border-radius:19px 19px 19px 5px;border:1px solid #ffffff30;
+ border-radius:19px 19px 19px 5px;
+ border:1px solid #ffffff30;
  background:linear-gradient(145deg,#ffffff30,#ffffff10);
- font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere
+ font-size:14px;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere
 }
 .bubble.user{
- margin-left:auto;border-radius:19px 19px 5px 19px;background:#8755ac66
+ margin-left:auto;border-radius:19px 19px 5px 19px;
+ background:#8755ac66
 }
 .bubble img{display:block;max-width:100%;border-radius:11px;margin-top:8px}
 .actions{
@@ -85,8 +94,9 @@ input::placeholder{color:#d1bfdf}
  margin:0 0 15px 4px
 }
 .actions button{
- border:0;background:transparent;color:#999;padding:6px;
- font-size:25px;line-height:1;min-width:35px;min-height:38px
+ border:0;background:transparent;color:#999;
+ padding:6px;font-size:24px;line-height:1;
+ min-width:36px;min-height:40px
 }
 .actions button:active{color:#a875e8}
 .composer{
@@ -95,18 +105,22 @@ input::placeholder{color:#d1bfdf}
  border-top:1px solid #ffffff20;background:#1d0936
 }
 .composer input{
- flex:1;min-width:0;height:46px;border:1px solid #ffffff35;
- border-radius:30px;background:#ffffff12;color:white;
+ flex:1;min-width:0;height:46px;
+ border:1px solid #ffffff35;border-radius:30px;
+ background:#ffffff12;color:white;
  padding:0 13px;outline:0;font-size:13px
 }
 .circle{
- width:41px;height:41px;flex-shrink:0;border-radius:50%;
- background:#ffffff19;border:1px solid #ffffff35;font-size:19px
+ width:41px;height:41px;flex-shrink:0;
+ border-radius:50%;background:#ffffff19;
+ border:1px solid #ffffff35;font-size:19px
 }
 .send{background:linear-gradient(135deg,#d5a9fa,#8852b9)}
 .blue{background:#347ff0;border:0}
+
 #voice{
- align-items:center;justify-content:space-between;text-align:center;
+ align-items:center;justify-content:space-between;
+ text-align:center;
  padding:23px 20px calc(24px + env(safe-area-inset-bottom))
 }
 .voice-top{width:100%;display:flex;justify-content:space-between}
@@ -115,7 +129,8 @@ input::placeholder{color:#d1bfdf}
  background:#ffffff18;border:1px solid #ffffff40;font-size:21px
 }
 .voice-center{
- margin:auto 0;display:flex;align-items:center;flex-direction:column;gap:25px
+ margin:auto 0;display:flex;align-items:center;
+ flex-direction:column;gap:25px
 }
 .orb{
  width:150px;height:150px;border-radius:50%;
@@ -135,9 +150,11 @@ input::placeholder{color:#d1bfdf}
 }
 #voiceStatus{font-size:13px;color:#dbc9e9}
 #toast{
- position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+ position:fixed;bottom:90px;left:50%;
+ transform:translateX(-50%);
  background:#40245b;padding:12px 18px;border-radius:25px;
- z-index:20;font-size:13px;max-width:90%;text-align:center;display:none
+ z-index:100;font-size:13px;max-width:90%;
+ text-align:center;display:none
 }
 @media(min-width:650px){
  #home,#chat,#voice{width:100%;max-width:480px;margin:0 auto}
@@ -152,48 +169,58 @@ input::placeholder{color:#d1bfdf}
  <div class="top">
   <div class="brand">
    <div class="logo">T</div>
-   <div><div class="muted">Bem-vindo de volta</div><strong>TITAN AI</strong></div>
+   <div>
+    <div class="muted">Bem-vindo de volta</div>
+    <strong>TITAN AI</strong>
+   </div>
   </div>
-  <button class="round" id="homeMenu">⋮</button>
+  <button class="round" data-action="home-menu">⋮</button>
  </div>
 
  <h1>Desbloqueie o poder<br>da <span>Inteligência Artificial</span></h1>
 
  <div class="search">
   <input id="homeInput" placeholder="Peça para eu criar algo...">
-  <button id="homeMic">🎙</button>
+  <button data-action="home-mic">🎙</button>
  </div>
 
  <div class="grid">
-  <button class="tile" id="openChat">
-   <div class="symbol">✧</div><strong>Chat Assistant</strong>
+  <button class="tile" data-action="chat">
+   <div class="symbol">✧</div>
+   <strong>Chat Assistant</strong>
    <small>Converse, tire dúvidas e resolva problemas.</small>
   </button>
-  <button class="tile" id="openImage">
-   <div class="symbol">▧</div><strong>Image Assistant</strong>
+
+  <button class="tile" data-action="image">
+   <div class="symbol">▧</div>
+   <strong>Image Assistant</strong>
    <small>Envie uma imagem para conversar sobre ela.</small>
   </button>
-  <button class="tile" id="openVoice">
-   <div class="symbol">♫</div><strong>Voice Assistant</strong>
+
+  <button class="tile" data-action="voice">
+   <div class="symbol">♫</div>
+   <strong>Voice Assistant</strong>
    <small>Converse com a TITAN usando sua voz.</small>
   </button>
-  <button class="tile" id="creative">
-   <div class="symbol">✦</div><strong>Creative AI</strong>
+
+  <button class="tile" data-action="creative">
+   <div class="symbol">✦</div>
+   <strong>Creative AI</strong>
    <small>Transforme suas ideias em projetos.</small>
   </button>
  </div>
 
  <div class="heading">Ferramentas recentes</div>
- <button class="recent" id="recentChat">✧　Chat Assistant　···</button>
- <button class="recent" id="recentImage">▧　Image Assistant　···</button>
- <button class="recent" id="recentVoice">♫　Voice Assistant　···</button>
+ <button class="recent" data-action="chat">✧　Chat Assistant　···</button>
+ <button class="recent" data-action="image">▧　Image Assistant　···</button>
+ <button class="recent" data-action="voice">♫　Voice Assistant　···</button>
 </section>
 
 <section id="chat" class="screen">
  <div class="header">
-  <button class="round" id="back">‹</button>
+  <button class="round" data-action="back">‹</button>
   <strong>TITAN AI</strong>
-  <button class="round" id="clear">⋮</button>
+  <button class="round" data-action="clear">⋮</button>
  </div>
 
  <main class="messages" id="messages">
@@ -205,29 +232,32 @@ input::placeholder{color:#d1bfdf}
  </main>
 
  <div class="composer">
-  <button class="circle" id="attach">＋</button>
+  <button class="circle" data-action="attach">＋</button>
   <input id="message" placeholder="Pergunte alguma coisa...">
-  <button class="circle blue" id="liveVoice">🎙</button>
-  <button class="circle send" id="send">➤</button>
+  <button class="circle blue" data-action="voice">🎙</button>
+  <button class="circle send" data-action="send">➤</button>
  </div>
+
  <input type="file" id="imageFile" accept="image/*" hidden>
 </section>
 
 <section id="voice" class="screen">
  <div class="voice-top">
-  <button id="voiceBack">←</button>
+  <button data-action="voice-back">←</button>
   <span style="align-self:center">TITAN · VOICE AI</span>
-  <button id="voiceMenu">⋮</button>
+  <button data-action="voice-menu">⋮</button>
  </div>
+
  <div class="voice-center">
   <div id="voiceStatus">Pronta para conversar</div>
   <div class="orb"></div>
   <div class="voice-text">Converse comigo. Suas ideias ganham vida com a TITAN.</div>
  </div>
+
  <div class="voice-controls">
-  <button id="voiceToChat">☷</button>
-  <button class="main" id="voiceStart">🎙</button>
-  <button id="voiceStop">×</button>
+  <button data-action="voice-chat">☷</button>
+  <button class="main" data-action="voice-start">🎙</button>
+  <button data-action="voice-stop">×</button>
  </div>
 </section>
 
@@ -255,10 +285,11 @@ function notice(message){
 }
 
 function showScreen(id){
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
  const target = $(id);
- if(!target) return;
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- target.classList.add("active");
+ if(target) target.classList.add("active");
 }
 
 function addMessage(text,who,image){
@@ -267,6 +298,7 @@ function addMessage(text,who,image){
 
  const bubble = document.createElement("div");
  bubble.className = "bubble " + (who==="user" ? "user" : "");
+
  if(text) bubble.textContent = text;
 
  if(image){
@@ -281,82 +313,38 @@ function addMessage(text,who,image){
  return bubble;
 }
 
-function copyText(text){
- if(navigator.clipboard && navigator.clipboard.writeText){
-  return navigator.clipboard.writeText(text);
- }
- return Promise.reject(new Error("Área de transferência indisponível"));
-}
-
-/* SEIS AÇÕES DA RESPOSTA */
 function addActions(bubble,text){
  const bar = document.createElement("div");
  bar.className = "actions";
+ bar.__responseText = text;
 
- function makeButton(symbol,title,action){
+ const actions = [
+  ["▢","Copiar","copy"],
+  ["👍","Gostei","like"],
+  ["👎","Não gostei","dislike"],
+  ["🔊","Ouvir resposta","speak"],
+  ["•","Compartilhar","share"],
+  ["⋮","Mais opções","more"]
+ ];
+
+ actions.forEach(([symbol,title,action])=>{
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = symbol;
   button.title = title;
   button.setAttribute("aria-label",title);
-  button.addEventListener("click",action);
+  button.dataset.action = action;
   bar.appendChild(button);
- }
-
- makeButton("▢","Copiar",async()=>{
-  try{
-   await copyText(text);
-   notice("Resposta copiada!");
-  }catch(e){
-   notice("Não foi possível copiar.");
-  }
- });
-
- makeButton("👍","Gostei",()=>{
-  notice("Obrigado pelo feedback!");
- });
-
- makeButton("👎","Não gostei",()=>{
-  notice("Feedback recebido!");
- });
-
- makeButton("🔊","Ouvir",()=>{
-  speakOnce(text);
- });
-
- makeButton("•","Compartilhar",async()=>{
-  try{
-   if(navigator.share){
-    await navigator.share({title:"TITAN AI",text:text});
-   }else{
-    await copyText(text);
-    notice("Texto copiado para compartilhar!");
-   }
-  }catch(e){
-   if(e.name!=="AbortError") notice("Não foi possível compartilhar.");
-  }
- });
-
- makeButton("⋮","Mais opções",()=>{
-  const choice = prompt("1 - Copiar resposta\n2 - Compartilhar resposta");
-
-  if(choice==="1"){
-   copyText(text).then(
-    ()=>notice("Resposta copiada!"),
-    ()=>notice("Não foi possível copiar.")
-   );
-  }
-
-  if(choice==="2"){
-   if(navigator.share){
-    navigator.share({title:"TITAN AI",text:text}).catch(()=>{});
-   }else{
-    copyText(text).then(()=>notice("Resposta copiada!"));
-   }
-  }
  });
 
  bubble.after(bar);
+}
+
+async function copyText(text){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  return navigator.clipboard.writeText(text);
+ }
+ throw new Error("Cópia indisponível");
 }
 
 function speakOnce(text){
@@ -364,6 +352,7 @@ function speakOnce(text){
   notice("Leitura de voz indisponível.");
   return;
  }
+
  speechSynthesis.cancel();
  const utterance = new SpeechSynthesisUtterance(text);
  utterance.lang = "pt-BR";
@@ -371,8 +360,18 @@ function speakOnce(text){
  speechSynthesis.speak(utterance);
 }
 
+async function shareText(text){
+ if(navigator.share){
+  await navigator.share({title:"TITAN AI",text});
+ }else{
+  await copyText(text);
+  notice("Resposta copiada para compartilhar!");
+ }
+}
+
 function getAnswer(data){
  if(typeof data==="string") return data;
+
  return data?.texto ||
         data?.resposta ||
         data?.message ||
@@ -405,13 +404,16 @@ async function sendMessage(forcedText){
  chatHistory.push({role:"user",content});
 
  const loading = addMessage("Pensando...","assistant");
- $("send").disabled = true;
+ const sendButton = document.querySelector('[data-action="send"]');
+ if(sendButton) sendButton.disabled = true;
 
  try{
   const response = await fetch("/api/chat",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({mensagens:chatHistory.slice(-20)})
+   body:JSON.stringify({
+    mensagens:chatHistory.slice(-20)
+   })
   });
 
   const raw = await response.text();
@@ -419,7 +421,7 @@ async function sendMessage(forcedText){
 
   try{
    data = JSON.parse(raw);
-  }catch(e){
+  }catch(error){
    throw new Error("Resposta inválida do servidor. Confira api/chat.js.");
   }
 
@@ -437,12 +439,12 @@ async function sendMessage(forcedText){
   if(voiceActive && !voiceMuted) speakVoice(answer);
 
  }catch(error){
-  console.error("Erro ao enviar:",error);
+  console.error("Erro na TITAN:",error);
   loading.textContent = "Não consegui responder: "+error.message;
   notice("Erro ao enviar mensagem.");
  }finally{
   busy = false;
-  $("send").disabled = false;
+  if(sendButton) sendButton.disabled = false;
 
   if(voiceActive && !voiceMuted && !speaking){
    scheduleListening(1000);
@@ -457,7 +459,7 @@ function scheduleListening(delay){
 
 async function requestMicrophone(){
  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-  throw new Error("Microfone indisponível. Verifique a permissão do navegador.");
+  throw new Error("Microfone indisponível. Confira a permissão do navegador.");
  }
 
  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
@@ -467,13 +469,14 @@ async function requestMicrophone(){
 
 function stopListening(){
  clearTimeout(restartTimer);
+
  if(recognition){
   const old = recognition;
   recognition = null;
   old.onend = null;
   old.onerror = null;
   old.onresult = null;
-  try{old.abort();}catch(e){}
+  try{old.abort();}catch(error){}
  }
 }
 
@@ -493,7 +496,9 @@ function startListening(){
  r.continuous = false;
  r.interimResults = false;
 
- r.onstart = ()=> $("voiceStatus").textContent = "Estou ouvindo você...";
+ r.onstart = ()=>{
+  $("voiceStatus").textContent = "Estou ouvindo você...";
+ };
 
  r.onresult = event=>{
   const phrase = event.results?.[0]?.[0]?.transcript;
@@ -504,15 +509,16 @@ function startListening(){
  };
 
  r.onerror = event=>{
-  console.error("Reconhecimento:",event.error);
+  console.error("Erro de voz:",event.error);
   $("voiceStatus").textContent =
-   event.error==="not-allowed" ? "Permissão do microfone negada." :
-   event.error==="no-speech" ? "Não detectei sua voz. Tente novamente." :
-   "Erro no reconhecimento de voz.";
+   event.error==="not-allowed"
+   ? "Permissão do microfone negada."
+   : "Não consegui reconhecer sua voz.";
  };
 
  r.onend = ()=>{
   if(recognition===r) recognition = null;
+
   if(voiceActive && !voiceMuted && !speaking && !busy){
    scheduleListening(1000);
   }
@@ -535,11 +541,11 @@ async function startVoice(){
   voiceActive = true;
   voiceMuted = false;
   speaking = false;
+
   showScreen("voice");
-
   if(window.speechSynthesis) speechSynthesis.cancel();
-  stopListening();
 
+  stopListening();
   $("voiceStatus").textContent = "Microfone ativado. Pode falar!";
   scheduleListening(500);
 
@@ -582,91 +588,18 @@ function endVoice(){
  voiceMuted = false;
  speaking = false;
  stopListening();
+
  if(window.speechSynthesis) speechSynthesis.cancel();
+
  showScreen("home");
 }
 
-/* NAVEGAÇÃO */
-$("openChat").addEventListener("click",()=>showScreen("chat"));
-$("recentChat").addEventListener("click",()=>showScreen("chat"));
-$("back").addEventListener("click",()=>showScreen("home"));
-
-$("creative").addEventListener("click",()=>{
- showScreen("chat");
- $("message").value = "Ajude-me a criar uma ideia incrível.";
- $("message").focus();
-});
-
-/* ENVIO */
-$("send").addEventListener("click",()=>sendMessage());
-
-$("message").addEventListener("keydown",event=>{
- if(event.key==="Enter" && !event.shiftKey){
-  event.preventDefault();
-  sendMessage();
- }
-});
-
-$("homeInput").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  const text = $("homeInput").value.trim();
-  if(text){
-   $("homeInput").value = "";
-   showScreen("chat");
-   sendMessage(text);
-  }
- }
-});
-
-/* IMAGENS */
 function openImagePicker(){
+ showScreen("chat");
  $("imageFile").click();
 }
 
-$("attach").addEventListener("click",openImagePicker);
-
-$("openImage").addEventListener("click",()=>{
- showScreen("chat");
- openImagePicker();
-});
-
-$("recentImage").addEventListener("click",()=>{
- showScreen("chat");
- openImagePicker();
-});
-
-$("imageFile").addEventListener("change",()=>{
- const file = $("imageFile").files?.[0];
- if(!file) return;
-
- if(!file.type.startsWith("image/")){
-  notice("Escolha um arquivo de imagem.");
-  $("imageFile").value = "";
-  return;
- }
-
- if(file.size>8*1024*1024){
-  notice("A imagem deve ter menos de 8 MB.");
-  $("imageFile").value = "";
-  return;
- }
-
- const reader = new FileReader();
-
- reader.onload = ()=>{
-  selectedImage = reader.result;
-  showScreen("chat");
-  notice("Imagem selecionada. Escreva uma mensagem ou toque em enviar.");
- };
-
- reader.onerror = ()=>notice("Não consegui abrir a imagem.");
-
- reader.readAsDataURL(file);
- $("imageFile").value = "";
-});
-
-/* LIMPAR CONVERSA */
-$("clear").addEventListener("click",()=>{
+function clearConversation(){
  if(busy){
   notice("Aguarde a resposta terminar.");
   return;
@@ -675,7 +608,6 @@ $("clear").addEventListener("click",()=>{
  if(confirm("Deseja apagar a conversa?")){
   chatHistory = [];
   selectedImage = null;
-
   $("messages").innerHTML = `
    <div class="welcome" id="welcome">
     <div class="logo" style="margin:auto">T</div>
@@ -684,55 +616,178 @@ $("clear").addEventListener("click",()=>{
    </div>
   `;
  }
-});
+}
 
-/* VOZ */
-$("openVoice").addEventListener("click",startVoice);
-$("recentVoice").addEventListener("click",startVoice);
-$("liveVoice").addEventListener("click",startVoice);
-
-$("voiceStart").addEventListener("click",()=>{
- if(!voiceActive){
-  startVoice();
- }else if(voiceMuted){
-  voiceMuted = false;
-  $("voiceStatus").textContent = "Voz ativada. Pode falar!";
-  startListening();
- }else{
-  startListening();
- }
-});
-
-$("voiceStop").addEventListener("click",endVoice);
-$("voiceBack").addEventListener("click",endVoice);
-
-$("voiceToChat").addEventListener("click",()=>{
- voiceActive = false;
- voiceMuted = false;
- speaking = false;
- stopListening();
- if(window.speechSynthesis) speechSynthesis.cancel();
- showScreen("chat");
-});
-
-$("voiceMenu").addEventListener("click",()=>{
- voiceMuted = !voiceMuted;
-
- if(voiceMuted){
-  stopListening();
-  if(window.speechSynthesis) speechSynthesis.cancel();
-  speaking = false;
-  $("voiceStatus").textContent = "Voz pausada";
- }else{
-  $("voiceStatus").textContent = "Voz ativada";
-  startListening();
- }
-});
-
-/* MICROFONE DA TELA INICIAL */
-$("homeMic").addEventListener("click",async()=>{
+async function homeMicrophone(){
  try{
   await requestMicrophone();
 
   const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if
+  if(!SpeechAPI){
+   notice("Reconhecimento de voz não disponível.");
+   return;
+  }
+
+  const r = new SpeechAPI();
+  r.lang = "pt-BR";
+  r.continuous = false;
+  r.interimResults = false;
+
+  r.onresult = event=>{
+   $("homeInput").value = event.results[0][0].transcript;
+  };
+
+  r.onerror = event=>{
+   notice("Erro de voz: "+event.error);
+  };
+
+  r.start();
+
+ }catch(error){
+  console.error(error);
+  notice(error.message || "Permita o acesso ao microfone.");
+ }
+}
+
+/* CONTROLADOR CENTRAL DOS BOTÕES */
+document.addEventListener("click",async event=>{
+ const button = event.target.closest("[data-action]");
+ if(!button) return;
+
+ const action = button.dataset.action;
+
+ try{
+  switch(action){
+
+   case "chat":
+    showScreen("chat");
+    break;
+
+   case "image":
+   case "attach":
+    openImagePicker();
+    break;
+
+   case "voice":
+    await startVoice();
+    break;
+
+   case "creative":
+    showScreen("chat");
+    $("message").value = "Ajude-me a criar uma ideia incrível.";
+    $("message").focus();
+    break;
+
+   case "back":
+    showScreen("home");
+    break;
+
+   case "send":
+    sendMessage();
+    break;
+
+   case "clear":
+    clearConversation();
+    break;
+
+   case "home-menu":
+    notice("TITAN AI está pronta!");
+    break;
+
+   case "home-mic":
+    homeMicrophone();
+    break;
+
+   case "voice-back":
+   case "voice-stop":
+    endVoice();
+    break;
+
+   case "voice-start":
+    if(!voiceActive){
+     startVoice();
+    }else if(voiceMuted){
+     voiceMuted = false;
+     startListening();
+    }else{
+     startListening();
+    }
+    break;
+
+   case "voice-chat":
+    voiceActive = false;
+    voiceMuted = false;
+    speaking = false;
+    stopListening();
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    showScreen("chat");
+    break;
+
+   case "voice-menu":
+    voiceMuted = !voiceMuted;
+
+    if(voiceMuted){
+     stopListening();
+     if(window.speechSynthesis) speechSynthesis.cancel();
+     speaking = false;
+     $("voiceStatus").textContent = "Voz pausada";
+    }else{
+     $("voiceStatus").textContent = "Voz ativada";
+     startListening();
+    }
+    break;
+
+   case "copy":{
+    const text = button.closest(".actions")?.__responseText || "";
+    await copyText(text);
+    notice("Resposta copiada!");
+    break;
+   }
+
+   case "like":
+    notice("Obrigado pelo feedback!");
+    break;
+
+   case "dislike":
+    notice("Feedback recebido!");
+    break;
+
+   case "speak":{
+    const text = button.closest(".actions")?.__responseText || "";
+    speakOnce(text);
+    break;
+   }
+
+   case "share":{
+    const text = button.closest(".actions")?.__responseText || "";
+    await shareText(text);
+    break;
+   }
+
+   case "more":{
+    const text = button.closest(".actions")?.__responseText || "";
+    const choice = prompt("1 - Copiar resposta\n2 - Compartilhar resposta");
+
+    if(choice==="1"){
+     await copyText(text);
+     notice("Resposta copiada!");
+    }else if(choice==="2"){
+     await shareText(text);
+    }
+    break;
+   }
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   console.error("Ação:",action,error);
+   notice("Não foi possível executar essa ação.");
+  }
+ }
+});
+
+/* ENTER PARA ENVIAR */
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Enter" || event.shiftKey) return;
+
+ if(event.target.id==="message"){
+  event.preventDef

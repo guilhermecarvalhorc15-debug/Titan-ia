@@ -6,15 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#210b3d">
 <title>TITAN AI</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#512775,#210b3d 60%,#170629);color:#fff;font-family:Arial,sans-serif;min-height:100dvh}
+body{margin:0;background:radial-gradient(ellipse at top,#512775,#210b3d 60%,#170629);color:white;font-family:Arial,sans-serif;min-height:100dvh}
 button,input{font:inherit}
 button{color:white;cursor:pointer}
+button:active{transform:scale(.97)}
 .screen{display:none;min-height:100dvh}
 .screen.active{display:flex;flex-direction:column}
-button:active{transform:scale(.97)}
 .round{width:43px;height:43px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff40;font-size:21px}
 #home{padding:20px 18px calc(25px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
@@ -44,40 +43,11 @@ h1 span{color:#d8b2ff}
 .bubble{width:fit-content;max-width:92%;padding:13px 14px;margin:12px 0;border-radius:19px 19px 19px 5px;border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff30,#ffffff10);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .bubble.user{margin-left:auto;border-radius:19px 19px 5px 19px;background:#8755ac66}
 .bubble img{display:block;max-width:100%;border-radius:11px;margin-top:8px}
-
-/* BARRA DE AÇÕES COM TAMANHO REDUZIDO */
-.actions{
- display:flex;
- align-items:center;
- gap:9px;
- margin:1px 0 17px 4px;
- width:100%;
-}
-.actions button{
- width:29px;
- height:30px;
- flex:0 0 29px;
- display:grid;
- place-items:center;
- padding:3px;
- border:0;
- border-radius:7px;
- background:transparent;
- color:#cbbbd8;
-}
+.actions{display:flex;align-items:center;gap:9px;margin:1px 0 17px 4px;width:100%}
+.actions button{width:29px;height:30px;flex:0 0 29px;display:grid;place-items:center;padding:3px;border:0;border-radius:7px;background:transparent;color:#cbbbd8}
 .actions button.selected{color:#e4b8ff;background:#ffffff14}
-.actions svg{
- width:19px;
- height:19px;
- display:block;
- fill:none;
- stroke:currentColor;
- stroke-width:2;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
+.actions svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .actions .more-icon{fill:currentColor;stroke:none}
-
 .composer{display:flex;gap:7px;align-items:center;padding:11px 10px;padding-bottom:calc(11px + env(safe-area-inset-bottom));border-top:1px solid #ffffff20;background:#1d0936}
 .composer input{flex:1;min-width:0;height:46px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;color:white;padding:0 13px;outline:0;font-size:13px}
 .circle{width:41px;height:41px;flex-shrink:0;border-radius:50%;background:#ffffff19;border:1px solid #ffffff35;font-size:19px}
@@ -92,13 +62,13 @@ h1 span{color:#d8b2ff}
 .voice-text{max-width:300px;font-size:18px;line-height:1.5;color:#e9d9f4}
 .voice-controls{display:flex;align-items:center;justify-content:center;gap:23px}
 .voice-controls button{width:53px;height:53px;border-radius:50%;background:#ffffff20;border:1px solid #ffffff50;font-size:22px}
-.voice-controls .main{width:75px;height:75px;font-size:27px}
+.voice-controls .main{width:75px;height:75px;font-size:27px;background:#347ff0}
 #voiceStatus{font-size:13px;color:#dbc9e9}
 @media(min-width:650px){#home,#chat,#voice{width:100%;max-width:480px;margin:0 auto}}
 </style>
 </head>
-
 <body>
+
 <section id="home" class="screen active">
  <div class="top">
   <div class="brand"><div class="logo">T</div><div><div class="muted">Bem-vindo de volta</div><strong>TITAN AI</strong></div></div>
@@ -133,9 +103,7 @@ h1 span{color:#d8b2ff}
  <div class="composer">
   <button class="circle" id="attach">＋</button>
   <input id="message" placeholder="Pergunte alguma coisa...">
-  <button class="circle blue" id="liveVoice" aria-label="Conversar por voz">
-   <svg viewBox="0 0 48 48" width="25" height="25" fill="none"><path d="M10 20V28 M19 12V36 M28 16V32 M37 21V27" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>
-  </button>
+  <button class="circle blue" id="liveVoice" aria-label="Conversar por voz">🎙</button>
   <button class="circle send" id="send">➤</button>
  </div>
  <input type="file" id="imageFile" accept="image/*" hidden>
@@ -143,27 +111,54 @@ h1 span{color:#d8b2ff}
 
 <section id="voice" class="screen">
  <div class="voice-top"><button id="voiceBack">←</button><span style="align-self:center">TITAN · VOICE AI</span><button id="voiceMenu">⋮</button></div>
- <div class="voice-center"><div id="voiceStatus">Pronta para conversar</div><div class="orb"></div><div class="voice-text">Converse comigo. Suas ideias ganham vida com a TITAN.</div></div>
- <div class="voice-controls"><button id="voiceToChat">☷</button><button class="main" id="voiceStart">🎙</button><button id="voiceStop">×</button></div>
+ <div class="voice-center">
+  <div id="voiceStatus">Pronta para conversar</div>
+  <div class="orb"></div>
+  <div class="voice-text">Converse comigo. Suas ideias ganham vida com a TITAN.</div>
+ </div>
+ <div class="voice-controls">
+  <button id="voiceToChat">☷</button>
+  <button class="main" id="voiceStart">🎙</button>
+  <button id="voiceStop">×</button>
+ </div>
 </section>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-let chatHistory=[],selectedImage=null,recognition=null;
-let voiceActive=false,voiceMuted=false,speaking=false,busy=false,restartTimer=null;
+let chatHistory=[];
+let selectedImage=null;
+let recognition=null;
+let voiceActive=false,voiceMuted=false,speaking=false,busy=false;
+let restartTimer=null;
 
-function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
-function notice(msg){const n=document.createElement("div");n.textContent=msg;n.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#40245b;padding:12px 18px;border-radius:25px;z-index:10;font-size:13px";document.body.appendChild(n);setTimeout(()=>n.remove(),2200)}
+function screen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+}
+function notice(msg){
+ const n=document.createElement("div");
+ n.textContent=msg;
+ n.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#40245b;padding:12px 18px;border-radius:25px;z-index:10;font-size:13px;max-width:90%;text-align:center";
+ document.body.appendChild(n);
+ setTimeout(()=>n.remove(),2500);
+}
 function addMessage(text,who,image){
  $("welcome")?.remove();
- const b=document.createElement("div");b.className="bubble "+(who==="user"?"user":"");
+ const b=document.createElement("div");
+ b.className="bubble "+(who==="user"?"user":"");
  if(text)b.appendChild(document.createTextNode(text));
- if(image){const img=document.createElement("img");img.src=image;b.appendChild(img)}
- $("messages").appendChild(b);$("messages").scrollTop=$("messages").scrollHeight;return b;
+ if(image){
+  const img=document.createElement("img");
+  img.src=image;
+  b.appendChild(img);
+ }
+ $("messages").appendChild(b);
+ $("messages").scrollTop=$("messages").scrollHeight;
+ return b;
 }
 
-const svg={
+const icons={
  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
  up:'<path d="M7 10v11H3V10zM7 11l5-8c2-1 3 1 2 3l-1 4h6a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 2H7"/>',
  down:'<path d="M7 14V3H3v11zM7 13l5 8c2 1 3-1 2-3l-1-4h6a2 2 0 0 0 2-2l-2-8a2 2 0 0 0-2-2H7"/>',
@@ -171,91 +166,288 @@ const svg={
  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-5M9 13l6 5"/>',
  more:'<circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>'
 };
+
 function addActions(b,text){
- const bar=document.createElement("div");bar.className="actions";
+ const bar=document.createElement("div");
+ bar.className="actions";
  function add(name,label,fn){
-  const btn=document.createElement("button");btn.title=label;btn.setAttribute("aria-label",label);
+  const btn=document.createElement("button");
+  btn.title=label;
+  btn.setAttribute("aria-label",label);
   const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
   s.setAttribute("viewBox","0 0 24 24");
   if(name==="more")s.classList.add("more-icon");
-  s.innerHTML=svg[name];btn.appendChild(s);btn.onclick=fn;bar.appendChild(btn);return btn;
+  s.innerHTML=icons[name];
+  btn.appendChild(s);
+  btn.onclick=fn;
+  bar.appendChild(btn);
+  return btn;
  }
- add("copy","Copiar",async()=>{try{await navigator.clipboard.writeText(text);notice("Resposta copiada!")}catch(e){notice("Não foi possível copiar.")}});
- const up=add("up","Gostei",()=>{up.classList.toggle("selected");down.classList.remove("selected")});
- const down=add("down","Não gostei",()=>{down.classList.toggle("selected");up.classList.remove("selected")});
+ add("copy","Copiar",async()=>{
+  try{await navigator.clipboard.writeText(text);notice("Resposta copiada!")}
+  catch(e){notice("Não foi possível copiar.")}
+ });
+ const up=add("up","Gostei",()=>{
+  up.classList.toggle("selected");
+  down.classList.remove("selected");
+ });
+ const down=add("down","Não gostei",()=>{
+  down.classList.toggle("selected");
+  up.classList.remove("selected");
+ });
  add("sound","Ouvir resposta",()=>speakOnce(text));
- add("share","Compartilhar",async()=>{try{if(navigator.share)await navigator.share({title:"TITAN AI",text});else{await navigator.clipboard.writeText(text);notice("Texto copiado!")}}catch(e){}});
- add("more","Mais opções",()=>{if(confirm("Copiar esta resposta?"))navigator.clipboard.writeText(text).then(()=>notice("Copiado!")).catch(()=>notice("Falha ao copiar."))});
+ add("share","Compartilhar",async()=>{
+  try{
+   if(navigator.share)await navigator.share({title:"TITAN AI",text});
+   else{await navigator.clipboard.writeText(text);notice("Texto copiado!")}
+  }catch(e){}
+ });
+ add("more","Mais opções",()=>{
+  if(confirm("Deseja copiar esta resposta?")){
+   navigator.clipboard.writeText(text).then(()=>notice("Copiado!")).catch(()=>notice("Falha ao copiar."));
+  }
+ });
  b.after(bar);
 }
+
 function speakOnce(text){
  if(!("speechSynthesis" in window)){notice("Voz indisponível.");return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=1.08;u.volume=1;speechSynthesis.speak(u);
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="pt-BR";u.rate=1.08;u.volume=1;
+ speechSynthesis.speak(u);
 }
+
 async function sendMessage(forcedText){
  if(busy)return;
  const text=typeof forcedText==="string"?forcedText.trim():$("message").value.trim();
  if(!text&&!selectedImage)return;
- busy=true;const image=selectedImage;selectedImage=null;$("message").value="";
+
+ busy=true;
+ const image=selectedImage;
+ selectedImage=null;
+ $("message").value="";
  addMessage(text,"user",image);
- const content=[];if(text)content.push({type:"text",text});if(image)content.push({type:"image_url",image_url:{url:image}});
+
+ const content=[];
+ if(text)content.push({type:"text",text});
+ if(image)content.push({type:"image_url",image_url:{url:image}});
  chatHistory.push({role:"user",content});
+
  const loading=addMessage("Pensando...","assistant");
  try{
-  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mensagens:chatHistory.slice(-20)})});
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({mensagens:chatHistory.slice(-20)})
+  });
   if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();const answer=data.texto||data.resposta||data.message||"Não recebi uma resposta.";
-  loading.textContent=answer;chatHistory.push({role:"assistant",content:answer});addActions(loading,answer);
+  const data=await response.json();
+  const answer=data.texto||data.resposta||data.message||"Não recebi uma resposta.";
+  loading.textContent=answer;
+  chatHistory.push({role:"assistant",content:answer});
+  addActions(loading,answer);
   if(voiceActive&&!voiceMuted)speakVoice(answer);
- }catch(error){loading.textContent="Não consegui conectar à TITAN. Verifique sua conexão e tente novamente.";console.error(error);if(voiceActive&&!voiceMuted)setTimeout(startListening,1000)}
- finally{busy=false}
+ }catch(error){
+  loading.textContent="Não consegui conectar à TITAN. Verifique sua conexão e tente novamente.";
+  console.error(error);
+ }finally{
+  busy=false;
+  if(voiceActive&&!voiceMuted&&!speaking)setTimeout(startListening,800);
+ }
 }
+
 $("send").onclick=()=>sendMessage();
 $("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-$("homeInput").addEventListener("keydown",e=>{if(e.key==="Enter"){const t=$("homeInput").value.trim();if(t){$("homeInput").value="";screen("chat");sendMessage(t)}}});
+$("homeInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const t=$("homeInput").value.trim();
+  if(t){$("homeInput").value="";screen("chat");sendMessage(t)}
+ }
+});
+
 function openChat(){screen("chat")}
-$("openChat").onclick=openChat;$("recentChat").onclick=openChat;$("back").onclick=()=>screen("home");
-$("attach").onclick=()=>$("imageFile").click();$("openImage").onclick=()=>$("imageFile").click();$("recentImage").onclick=()=>$("imageFile").click();
+$("openChat").onclick=openChat;
+$("recentChat").onclick=openChat;
+$("back").onclick=()=>screen("home");
+
+$("attach").onclick=()=>$("imageFile").click();
+$("openImage").onclick=()=>$("imageFile").click();
+$("recentImage").onclick=()=>$("imageFile").click();
+
 $("imageFile").onchange=()=>{
- const f=$("imageFile").files[0];if(!f)return;
+ const f=$("imageFile").files[0];
+ if(!f)return;
  if(!f.type.startsWith("image/")){notice("Escolha uma imagem.");return}
  if(f.size>8*1024*1024){notice("Escolha uma imagem menor que 8 MB.");return}
- const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;screen("chat");notice("Imagem pronta para enviar.")};reader.readAsDataURL(f);$("imageFile").value="";
+ const reader=new FileReader();
+ reader.onload=()=>{
+  selectedImage=reader.result;
+  screen("chat");
+  notice("Imagem pronta para enviar.");
+ };
+ reader.readAsDataURL(f);
+ $("imageFile").value="";
 };
-$("creative").onclick=()=>{screen("chat");$("message").value="Ajude-me a criar uma ideia incrível.";$("message").focus()};
-$("clear").onclick=()=>{if(confirm("Deseja apagar a conversa?")){chatHistory=[];$("messages").innerHTML='<div class="welcome" id="welcome"><h2>Olá! Eu sou a TITAN.</h2><p>Como posso ajudar?</p></div>'}};
+
+$("creative").onclick=()=>{
+ screen("chat");
+ $("message").value="Ajude-me a criar uma ideia incrível.";
+ $("message").focus();
+};
+
+$("clear").onclick=()=>{
+ if(confirm("Deseja apagar a conversa?")){
+  chatHistory=[];
+  $("messages").innerHTML='<div class="welcome" id="welcome"><h2>Olá! Eu sou a TITAN.</h2><p>Como posso ajudar?</p></div>';
+ }
+};
 $("homeMenu").onclick=()=>notice("TITAN AI");
+
+async function requestMicrophone(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  throw new Error("O navegador não oferece acesso ao microfone.");
+ }
+ const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ stream.getTracks().forEach(track=>track.stop());
+}
+
+async function startVoice(){
+ try{
+  $("voiceStatus").textContent="Solicitando acesso ao microfone...";
+  await requestMicrophone();
+  voiceActive=true;
+  voiceMuted=false;
+  speaking=false;
+  screen("voice");
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  stopListening();
+  $("voiceStatus").textContent="Microfone ativado. Pode falar!";
+  setTimeout(startListening,400);
+ }catch(error){
+  voiceActive=false;
+  $("voiceStatus").textContent="Microfone não autorizado.";
+  notice("Permita o acesso ao microfone nas configurações do navegador.");
+  console.error(error);
+ }
+}
 
 function startListening(){
  const API=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!API){$("voiceStatus").textContent="Reconhecimento de voz indisponível neste navegador.";return}
+ if(!API){
+  $("voiceStatus").textContent="Reconhecimento de voz não disponível neste navegador.";
+  return;
+ }
  if(!voiceActive||voiceMuted||speaking||busy||recognition)return;
- const r=new API();recognition=r;r.lang="pt-BR";r.continuous=false;r.interimResults=false;
- r.onstart=()=>{$("voiceStatus").textContent="Estou ouvindo..."};
- r.onresult=e=>{const phrase=e.results[0][0].transcript;$("voiceStatus").textContent="Pensando...";sendMessage(phrase)};
- r.onerror=()=>{$("voiceStatus").textContent="Não consegui ouvir. Tente novamente."};
- r.onend=()=>{if(recognition===r)recognition=null;if(voiceActive&&!voiceMuted&&!speaking&&!busy){clearTimeout(restartTimer);restartTimer=setTimeout(startListening,900)}};
+
+ const r=new API();
+ recognition=r;
+ r.lang="pt-BR";
+ r.continuous=false;
+ r.interimResults=false;
+
+ r.onstart=()=>{$("voiceStatus").textContent="Estou ouvindo você..."};
+ r.onresult=e=>{
+  const phrase=e.results[0][0].transcript;
+  $("voiceStatus").textContent="Entendi. Vou responder...";
+  sendMessage(phrase);
+ };
+ r.onerror=e=>{
+  $("voiceStatus").textContent=e.error==="not-allowed"?"Permissão do microfone negada.":"Não consegui ouvir. Tente novamente.";
+ };
+ r.onend=()=>{
+  if(recognition===r)recognition=null;
+  if(voiceActive&&!voiceMuted&&!speaking&&!busy){
+   clearTimeout(restartTimer);
+   restartTimer=setTimeout(startListening,900);
+  }
+ };
  try{r.start()}catch(e){recognition=null}
 }
-function stopListening(){clearTimeout(restartTimer);if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(e){}}}
+
+function stopListening(){
+ clearTimeout(restartTimer);
+ if(recognition){
+  const r=recognition;
+  recognition=null;
+  try{r.abort()}catch(e){}
+ }
+}
+
 function speakVoice(text){
  if(!("speechSynthesis" in window)||voiceMuted)return;
- stopListening();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=1.08;u.volume=1;
- u.onstart=()=>{speaking=true;$("voiceStatus").textContent="A TITAN está falando..."};
- u.onend=()=>{speaking=false;if(voiceActive&&!voiceMuted)setTimeout(startListening,700)};
- u.onerror=()=>{speaking=false;if(voiceActive&&!voiceMuted)setTimeout(startListening,700)};
+ stopListening();
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="pt-BR";
+ u.rate=1.08;
+ u.volume=1;
+ u.onstart=()=>{
+  speaking=true;
+  $("voiceStatus").textContent="A TITAN está falando...";
+ };
+ u.onend=()=>{
+  speaking=false;
+  if(voiceActive&&!voiceMuted)setTimeout(startListening,700);
+ };
+ u.onerror=()=>{
+  speaking=false;
+  if(voiceActive&&!voiceMuted)setTimeout(startListening,700);
+ };
  speechSynthesis.speak(u);
 }
-function startVoice(){voiceActive=true;voiceMuted=false;screen("voice");if("speechSynthesis" in window)speechSynthesis.cancel();stopListening();setTimeout(startListening,400)}
-function endVoice(){voiceActive=false;voiceMuted=false;speaking=false;stopListening();if("speechSynthesis" in window)speechSynthesis.cancel();screen("home")}
-$("openVoice").onclick=startVoice;$("recentVoice").onclick=startVoice;$("liveVoice").onclick=startVoice;
-$("voiceStart").onclick=()=>{if(!voiceActive)startVoice();else if(voiceMuted){voiceMuted=false;startListening()}};
-$("voiceStop").onclick=endVoice;$("voiceBack").onclick=endVoice;
-$("voiceToChat").onclick=()=>{voiceActive=false;stopListening();if("speechSynthesis" in window)speechSynthesis.cancel();screen("chat")};
-$("voiceMenu").onclick=()=>{voiceMuted=!voiceMuted;if(voiceMuted){stopListening();if("speechSynthesis" in window)speechSynthesis.cancel();$("voiceStatus").textContent="Voz pausada"}else{$("voiceStatus").textContent="Voz ativada";startListening()}};
-$("homeMic").onclick=()=>{
- const API=window.SpeechRecognition||window.webkitSpeechRecognition;if(!API){notice("Microfone indisponível.");return}
- const r=new API();r.lang="pt-BR";r.onresult=e=>$("homeInput").value=e.results[0][0].transcript;try{r.start()}catch(e){notice("Não foi possível iniciar o microfone.")}
+
+function endVoice(){
+ voiceActive=false;
+ voiceMuted=false;
+ speaking=false;
+ stopListening();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ screen("home");
+}
+
+$("openVoice").onclick=startVoice;
+$("recentVoice").onclick=startVoice;
+$("liveVoice").onclick=startVoice;
+$("voiceStart").onclick=()=>{
+ if(!voiceActive)startVoice();
+ else if(voiceMuted){
+  voiceMuted=false;
+  startListening();
+ }
+};
+$("voiceStop").onclick=endVoice;
+$("voiceBack").onclick=endVoice;
+$("voiceToChat").onclick=()=>{
+ voiceActive=false;
+ stopListening();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ screen("chat");
+};
+$("voiceMenu").onclick=()=>{
+ voiceMuted=!voiceMuted;
+ if(voiceMuted){
+  stopListening();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  $("voiceStatus").textContent="Voz pausada";
+ }else{
+  $("voiceStatus").textContent="Voz ativada";
+  startListening();
+ }
+};
+
+$("homeMic").onclick=async()=>{
+ try{
+  await requestMicrophone();
+  const API=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!API){notice("Reconhecimento de voz indisponível.");return}
+  const r=new API();
+  r.lang="pt-BR";
+  r.onresult=e=>$("homeInput").value=e.results[0][0].transcript;
+  try{r.start()}catch(e){notice("Não foi possível iniciar o microfone.")}
+ }catch(e){
+  notice("Permita o acesso ao microfone.");
+ }
 };
 </script>
 </body>
